@@ -122,6 +122,18 @@ Free supports npm, yarn, pnpm, pip, uv and cargo. Other package managers might w
 
 When this skill is active and the agent runs an install for the user, prefix it with `sfw`. That includes installs done for `/socket-fix`, `/socket-dep-upgrade` and `/socket-dep-replace`.
 
+### Which commands need sfw
+
+- **npm, pnpm, yarn, pip, uv:** commands that install, update, remove or run packages from the registry. That includes `npm ci`, `npm exec`, `npm create`, `pnpm dlx`, `yarn dlx`, bare `yarn` (it installs), `pip download`, `uv sync`, `uv run`, `uv pip install` and `uv tool run`, and the same commands run through a workspace wrapper (`pnpm -r install`, `yarn workspaces foreach add`).
+- **npx, uvx and cargo:** every command, because nearly all of them can download packages. That includes `cargo build`, `cargo test` and `cargo check`.
+- **Not needed:** commands that download nothing, such as `npm test`, `npm run build`, `pnpm dev`, `yarn build`, `pip list` or `npm view`. `sfw` is harmless on a command that turns out to download nothing, so when unsure, use it.
+
+In a chained command, prefix each call that downloads: `sfw npm ci && npm test`. If `sfw` is not installed, stop and ask the user to install it (Step 1). Do not run the install without it.
+
+### If a sandbox stops sfw from running
+
+`sfw` starts a local proxy on `127.0.0.1` and needs network access. Agent sandboxes often block both, with errors such as `listen EPERM 127.0.0.1`. That means `sfw` could not start. It does not mean a package was blocked. Rerun the same `sfw` command with network access or outside the sandbox (in Codex, request escalated permissions) and ask the user to approve it. Do not drop `sfw` to get around the sandbox.
+
 To make every install go through the firewall in an interactive shell, add an alias or a function to the shell profile (ask the user before editing their profile). Pick one. Do not add both: the shell expands the alias inside the function definition and the profile fails to load.
 
 Option A, alias:
