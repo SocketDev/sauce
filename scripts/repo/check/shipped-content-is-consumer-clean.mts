@@ -1,6 +1,6 @@
 /*
  * @file Boundary gate: shipped content never exposes fleet scaffolding.
- *   Three assertions, all read-only:
+ *   Two assertions, all read-only:
  *
  *   1. Every top-level tracked entry is classified in
  *      scripts/repo/constants/shipped-surfaces.mts (shipped, shipped root file,
@@ -8,8 +8,6 @@
  *      conscious classification call.
  *   2. No file under a SHIPPED tree mentions a fleet-internal marker (wheelhouse,
  *      fleet hook/doc/script paths).
- *   3. Every plugin `source` in .claude-plugin/marketplace.json resolves inside a
- *      SHIPPED tree — scaffolding is never reachable from a consumer manifest.
  */
 
 import { readFileSync } from 'node:fs'
@@ -27,13 +25,10 @@ import {
   SHIPPED_MARKER_ALLOWLIST,
   SHIPPED_ROOT_FILES,
 } from '../constants/shipped-surfaces.mts'
-import { repoClaudeMarketplacePath } from '../paths.mts'
+import { REPO_ROOT } from '../paths.mts'
 
 const logger = getDefaultLogger()
-const ROOT = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  '../../..',
-)
+const ROOT = REPO_ROOT
 
 export function listTrackedFiles(): string[] {
   const result = spawnSync('git', ['ls-files'], { cwd: ROOT })
@@ -96,35 +91,6 @@ export function findFleetLeaks(tracked: string[]): string[] {
   return leaks
 }
 
-export function findUnshippedManifestSources(): string[] {
-  const manifestPath = repoClaudeMarketplacePath(ROOT)
-  const manifest: {
-    plugins?:
-      | Array<{
-          name?: string | undefined
-          source?: string | undefined
-        }>
-      | undefined
-  } = JSON.parse(readFileSync(manifestPath, 'utf-8'))
-  const offenders: string[] = []
-  const plugins = manifest.plugins ?? []
-  for (let i = 0, { length } = plugins; i < length; i += 1) {
-    const plugin = plugins[i]!
-    const source = plugin.source
-    if (!source) {
-      continue
-    }
-    const normalized = source.replace(/^\.\//, '')
-    const inShipped = SHIPPED_DIRS.some(
-      dir => normalized === dir || normalized.startsWith(`${dir}/`),
-    )
-    if (!inShipped) {
-      offenders.push(`plugin "${plugin.name}" -> ${source}`)
-    }
-  }
-  return offenders
-}
-
 function main(): void {
   const tracked = listTrackedFiles()
   const problems: string[] = []
@@ -143,13 +109,6 @@ function main(): void {
     )
   }
 
-  const manifestOffenders = findUnshippedManifestSources()
-  if (manifestOffenders.length) {
-    problems.push(
-      `marketplace.json points outside shipped trees:\n    ${manifestOffenders.join('\n    ')}\n  Fix: plugin sources must live under ${SHIPPED_DIRS.join('/ or ')}/.`,
-    )
-  }
-
   if (problems.length) {
     logger.error(
       `shipped-content-is-consumer-clean: ${problems.length} problem(s).`,
@@ -162,7 +121,7 @@ function main(): void {
     return
   }
   logger.info(
-    'shipped-content-is-consumer-clean: OK — boundary holds (classification exhaustive, no fleet leaks, manifest sources shipped).',
+    'shipped-content-is-consumer-clean: OK — boundary holds (classification exhaustive, no fleet leaks).',
   )
 }
 

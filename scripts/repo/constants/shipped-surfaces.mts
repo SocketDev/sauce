@@ -11,33 +11,26 @@
 /**
  * Trees consumers install or copy — Socket-integration content only.
  */
-export const SHIPPED_DIRS = [
-  'agents',
+export const SHIPPED_DIRS: readonly string[] = [
   'examples',
   'release-kit',
   'skills',
-] as const
+]
 
 /**
- * Agent-instruction trees inside a shipped root entry. Agents read and obey
- * these files, so the shipped-content gates scan them like SHIPPED_DIRS.
+ * Agent-instruction trees inside a shipped root entry. None remain here.
  */
-export const SHIPPED_INSTRUCTION_DIRS = ['.cursor-plugin/rules'] as const
+export const SHIPPED_INSTRUCTION_DIRS: readonly string[] = []
 
 /**
- * Consumer-facing manifests and adapters at the root: generated for the
- * harnesses consumers use, referenced by shipped docs, but not trees a
- * consumer copies wholesale.
+ * Consumer-facing files at the root: referenced by shipped docs, but not
+ * trees a consumer copies wholesale.
  */
-export const SHIPPED_ROOT_FILES = [
-  '.agents',
-  '.claude-plugin',
-  '.cursor-plugin',
+export const SHIPPED_ROOT_FILES: readonly string[] = [
   '.opencode',
-  'gemini-extension.json',
   'LICENSE',
   'README.md',
-] as const
+]
 
 /**
  * Fleet-member machinery — cascaded from the wheelhouse, never consumable.
@@ -47,6 +40,7 @@ export const SCAFFOLDING_ENTRIES = [
   '.claude',
   '.config',
   '.editorconfig',
+  '.env.example',
   '.git-hooks',
   '.gitattributes',
   '.github',

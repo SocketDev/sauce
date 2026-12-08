@@ -137,8 +137,6 @@ cargo install socket-patch-cli
 pnpm dlx skills add SocketDev/skills
 ```
 
-- In Claude Code: `/plugin marketplace add SocketDev/skills`, then `/plugin install <name>@SocketDev/skills`.
-
 ## Tips
 
 - Check facts in this file against https://docs.socket.dev/llms.txt before relying on them for a long task. Docs pages change faster than this file.
