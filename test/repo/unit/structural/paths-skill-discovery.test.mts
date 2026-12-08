@@ -14,6 +14,7 @@ const EXPECTED_SKILLS = [
   'github-release',
   'knowledge-update',
   'npm-publish',
+  'origin-publish',
   'socket-connect',
   'socket-dep-cleanup',
   'socket-dep-patch',
