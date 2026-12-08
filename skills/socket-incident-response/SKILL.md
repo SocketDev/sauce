@@ -216,7 +216,7 @@ Malware in npm packages usually runs from a `preinstall`, `install`, or `postins
 
 ## Step 6: Contain It
 
-1. **Remove or roll back.** Remove the package, or move to a known safe version.
+1. **Remove or roll back.** Remove the package, or move to a known safe version. Before editing any manifest or lockfile, show the user the affected package, the proposed safe version, and the files that would change, and get their approval.
    - If it is a direct dependency, set the safe version in the manifest and reinstall. Use `/socket-dep-upgrade` to upgrade with a security check, or `/socket-dep-replace` to swap it for another package.
    - If it is transitive, upgrade the parent from Step 4 to a release that no longer pulls it in, or force a safe version with your package manager's override field: [`overrides`](https://docs.npmjs.com/cli/v11/configuring-npm/package-json#overrides) for npm, [`resolutions`](https://yarnpkg.com/configuration/manifest#resolutions) for Yarn, or the overrides setting in pnpm's docs for pnpm.
 2. **Clear local caches.** A cached copy can be reinstalled with no network request, and nothing can block that. Clear the cache on every affected machine with the commands in `/socket-firewall`, Step 2. Ask the user before running any of them.
@@ -224,7 +224,7 @@ Malware in npm packages usually runs from a `preinstall`, `install`, or `postins
    `pnpm store prune` removes only packages that no project uses, so run it after the bad version is gone from every project on that machine.
 
 3. **Reinstall through the firewall.** Run the install as `sfw npm install` (or `sfw pnpm install`, `sfw pip install ...`). Socket Firewall Free blocks confirmed malware at download time. Use `/socket-firewall` to set it up and to read a block.
-4. **Block it in policy.** Set the organization's malware alerts to **Block** so `pnpm dlx socket ci` (or `pnpm dlx socket scan create --report`) and pull request checks fail on it. Use `/socket-policy` to read and change the policy, and `/socket-pr-alerts` to handle the pull request side.
+4. **Block it in policy.** Recommend setting the organization's malware alerts to **Block**, and apply the change through `/socket-policy` only after the user approves it. With the block in place, `pnpm dlx socket ci` (or `pnpm dlx socket scan create --report`) and pull request checks fail on it. Use `/socket-policy` to read the policy, and `/socket-pr-alerts` to handle the pull request side.
 5. **Scan again.** Run `/socket-scan`, or create a scan with a report:
 
    ```shell
@@ -240,7 +240,7 @@ Socket does not publish one general rotation guide. The advice below is standard
 If Step 5 found that the bad version was installed with scripts enabled:
 
 1. List every secret the affected machine or CI job could read: environment variables, `.npmrc` and other registry tokens, Git and GitHub tokens, cloud credentials, SSH keys, and CI secrets.
-2. Revoke each one and issue a new one. Do this from a clean machine.
+2. Show the user the list and a rotation plan (which to revoke, in what order, and what depends on each), and get their approval before revoking or reissuing anything. Then revoke each one and issue a new one, from a clean machine.
 3. Check the logs of each service for use of the old credentials during the exposure window.
 4. If a registry publish token was exposed, check the account's recent releases for versions nobody published on purpose. Consider moving to trusted publishing, which removes long-lived publish tokens.
 5. Rebuild affected CI runners and containers from a clean image.

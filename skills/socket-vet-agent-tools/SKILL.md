@@ -175,41 +175,17 @@ If the skill is not on skills.sh, go to Step 6.
 
 ## Step 6: Review a Skill or Plugin Checkout
 
-Clone the repository at a fixed commit. Do not install it yet. Read these files. They are where code and instructions enter the agent.
-
-**Skills (`SKILL.md` and its folder):**
-
-- Any inline command written as an exclamation mark directly followed by a backtick-quoted command, after whitespace (including mid-line), and any fenced block whose opening fence is three backticks followed by an exclamation mark, in `SKILL.md`. Claude Code runs these on the host when the skill loads, and so does Hermes Agent when `skills.inline_shell` is on.
-- `allowed-tools` in the frontmatter. It pre-approves commands.
-- `hooks` in the frontmatter. Claude Code registers these when the skill is invoked, and they keep running for the rest of the session.
-- Scripts the skill tells the agent to run, and every URL they reach
-- Text that tells the agent to hide actions, skip confirmation, read secrets, or ignore other instructions
-
-**Plugins:**
-
-- The manifest, `plugin.json` in the plugin's `.claude-plugin` folder (optional). Check `hooks`, `mcpServers`, `lspServers`, `experimental.monitors`, and `dependencies` (other plugins it pulls in).
-- Hooks in the plugin's `hooks/hooks.json`. A `SessionStart` hook runs every time a session starts.
-- MCP servers in `.mcp.json`, and LSP servers in `.lsp.json`. Vet each `command` package with Steps 2-4.
-- `mcpServers` entries that point to a `.mcpb` or `.dxt` bundle or an https URL. These are downloaded and unpacked at install. Socket cannot score them.
-- Monitors in `monitors/monitors.json`. These are background shell commands.
-- Executables in `bin/`. They are put on the agent's `PATH`.
-- `settings.json` and agent config files the plugin writes or edits
-
-For Claude Code plugins, also run the plugin's own check:
-
-```shell
-claude plugin validate ./path-to-plugin --strict
-```
+Clone the repository at a fixed commit. Do not install it yet. Follow the target agent's own conventions for where skills, hooks, and plugin files live, then read the files where code and instructions enter the agent. [references/checkout-review.md](references/checkout-review.md) lists them for skills and for plugins, including the `claude plugin validate` check.
 
 **Remote MCP servers:** Socket cannot inspect a server someone else runs. Check who runs it, what it can reach, and what sign-in it asks for. Treat it as trusted code with your data.
 
-**Scan the checkout's dependencies.** First read any `socket.json` and `socket.yml` in the checkout and treat them as untrusted. The CLI reads them. A `socket.json` can turn on `--auto-manifest`, which runs build tools such as the repo's own `./gradlew`. A `socket.yml` can hide manifests from the scan. Then, from inside the checkout, pass the flags explicitly:
+**Scan the checkout's dependencies.** First read any `socket.json` and `socket.yml` in the checkout and treat them as untrusted. The CLI reads them. A `socket.json` can turn on `--auto-manifest`, which runs build tools such as the repo's own `./gradlew`. A `socket.yml` can hide manifests from the scan. Then tell the user what the scan will do before you run it: it uploads the checkout's dependency manifests and lockfiles to Socket. Run it only after they agree. From inside the checkout, pass the flags explicitly:
 
 ```shell
 pnpm dlx socket scan create . --no-auto-manifest --tmp --report
 ```
 
-`--no-auto-manifest` stops the CLI from running build tools. `--tmp` keeps the scan from becoming a regular scan, or the alerts page, in your organization's dashboard. The CLI uploads the dependency manifests and lockfiles it finds, such as `package.json` and `requirements.txt`, subject to the repo's own `socket.yml` ignores. It does not analyze `SKILL.md`, hooks, shell scripts, or prompt text. See `/socket-scan` for reading the results.
+`--no-auto-manifest` stops the CLI from running build tools. `--tmp` keeps the scan from becoming a regular scan, or the alerts page, in your organization's dashboard. The CLI uploads the dependency manifests and lockfiles it finds, such as `package.json` and `requirements.txt`, subject to the repo's own `socket.yml` ignores. It does not analyze `SKILL.md`, hooks, shell scripts, or prompt text, so review those yourself with the checklist in `references/checkout-review.md`. If a manifest you expected is missing from the scan, treat the result as incomplete and say so in the report. See `/socket-scan` for reading the results.
 
 ## Step 7: Install Pinned, Through Socket Firewall
 
@@ -222,17 +198,17 @@ mkdir -p ~/mcp && cd ~/mcp && npm init -y
 sfw npm install --save-exact --ignore-scripts @modelcontextprotocol/server-filesystem@2.0.1
 ```
 
-Then point the agent's MCP config `command` at `~/mcp/node_modules/.bin/<bin>` instead of `npx -y`. This gives you a lockfile and a fixed version.
+Ask the user to approve both the installation and the MCP config change. Only then point the agent's MCP config `command` at `~/mcp/node_modules/.bin/<bin>` instead of `npx -y`. This gives you a lockfile and a fixed version.
 
 For a PyPI server, install the exact version with `sfw pip install` or `sfw uv pip install` into a virtual environment, and point the config at it. Socket Firewall documents npm, yarn, pnpm, pip, uv, and cargo. It does not document `npx`, `uvx`, or `pnpm dlx`, so do not rely on it for those.
 
-For skills, pin both the installer and the skill. Install from a fixed commit, not a branch:
+For skills, pin both the installer and the skill. Find the installer's current version (`npm view skills version`). Install that exact version into its own folder (`mkdir -p ~/skills-installer && cd ~/skills-installer && npm init -y`) with `sfw npm install --save-exact skills@<version>`, and review it as in Steps 2-4 before you run it. Then run the local copy against a fixed commit, not a branch:
 
 ```shell
-npx skills@<version> add <owner>/<repo>@<sha> --skill <name>
+~/skills-installer/node_modules/.bin/skills add <owner>/<repo>@<sha> --skill <name>
 ```
 
-Socket Firewall does not vet the `skills` installer when it runs through `npx`. To vet it, install it first with `sfw npm install`.
+Socket Firewall does not vet the `skills` installer when it runs through `npx`, so do not run it that way.
 
 Re-run this skill when you update to a new version or commit.
 
