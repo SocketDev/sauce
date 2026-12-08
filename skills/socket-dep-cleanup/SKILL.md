@@ -1,48 +1,55 @@
 ---
-name: socket-dep-replace
+name: socket-dep-cleanup
 description:
-  Replace a dependency with an alternative package, eliminate it via code
-  rewrite, or use socket-optimize for optimized replacements.
+  Evaluate and remove a single unused dependency from your project. Searches
+  the entire codebase for all usages (imports, requires, config refs, scripts, type
+  packages, indirect usage), reports findings, and performs full removal with verification.
+metadata:
+  category: fix
 ---
 
-# Dep Replace
+# Dep Cleanup
 
-Replace a dependency with an alternative package, eliminate it via code rewrite, or use `socket-optimize` for optimized replacements. This skill targets ONE specific package at a time - building a full usage map, presenting replacement strategies, and executing the migration with build and test verification.
+Evaluate and remove a single unused dependency from your project. This skill targets ONE specific package at a time - searching the entire codebase for all usages, reporting findings, and performing full removal with build and test verification.
 
 ## When to Use
 
-- The user wants to swap a dependency for a different package (e.g., migrating from `moment` to `dayjs`)
-- The user wants to replace a flagged or unmaintained dependency
-- The user wants to inline a trivial utility package (e.g., `is-odd`, `left-pad`)
-- The user wants to use `socket-optimize` to find optimized replacements
-- The user asks how to migrate away from a specific package
-
-## Prerequisites
-
-- **Socket CLI** - optional but recommended. Required for Strategy A (`socket-optimize`). Install via `/socket-setup` if not available.
-- **Build and test commands** - the project should have a working build and test setup for verification.
+- The user wants to check if a specific dependency is still used
+- The user wants to remove a package they suspect is unused
+- The user is cleaning up after removing a feature or refactoring
+- The user wants to reduce install size by trimming a specific unnecessary package
+- The user asks whether a particular dependency is actually referenced anywhere
 
 ## Step 1: Identify the Target Package
 
-If the user specifies a package name, use that. If they also specify a replacement, note it for Step 5.
+If the user specifies a package name, use that. Otherwise, ask which package they want to evaluate.
 
-If the user isn't sure which package to replace, help them pick one:
+If the user isn't sure which package to evaluate, help them pick one:
 
-- Suggest running `/socket-scan` first to identify flagged or low-score dependencies
-- Check for packages with known maintenance issues or security alerts
-- Look for trivial utility packages that could be inlined
+- Check `devDependencies` first - removing unused dev dependencies is lower risk
+- Look for packages with names that suggest narrow or outdated functionality
+- Suggest running `/socket-scan` first to get an overview of the dependency landscape
 
-**One package at a time.** If the user wants to replace multiple packages, run this workflow once per package sequentially.
+**One package at a time.** If the user wants to evaluate multiple packages, run this workflow once per package sequentially.
 
 ## Step 2: Detect the Ecosystem
 
-Identify which ecosystem the target package belongs to by checking manifest and lock files:
+<!-- BEGIN_SECTION:ecosystem-detection.md -->
+
+List the manifest and lock files in the project root. The command prints only the files that exist:
+
+```shell
+ls -d package.json package-lock.json pnpm-lock.yaml yarn.lock bun.lock bun.lockb requirements.txt pyproject.toml setup.py setup.cfg Pipfile Cargo.toml Gemfile pom.xml packages.config go.mod 2>/dev/null || true
+```
+
+Match the results against this table:
 
 | Ecosystem | Manifest Files                                                           |
 | --------- | ------------------------------------------------------------------------ |
 | npm       | `package.json` + `package-lock.json`                                     |
 | pnpm      | `package.json` + `pnpm-lock.yaml`                                        |
 | yarn      | `package.json` + `yarn.lock`                                             |
+| bun       | `package.json` + `bun.lock` or `bun.lockb`                               |
 | PyPI      | `requirements.txt`, `pyproject.toml`, `setup.py`, `setup.cfg`, `Pipfile` |
 | Cargo     | `Cargo.toml`                                                             |
 | Bundler   | `Gemfile`                                                                |
@@ -50,9 +57,13 @@ Identify which ecosystem the target package belongs to by checking manifest and 
 | NuGet     | `*.csproj`, `packages.config`                                            |
 | Go        | `go.mod`                                                                 |
 
-For npm, pnpm, and yarn: differentiate by which lock file is present (`package-lock.json`, `pnpm-lock.yaml`, or `yarn.lock`).
+For npm, pnpm, yarn, and bun, the lock file tells them apart. If `package.json` has no lock file, ask the user which package manager the project uses. If several ecosystems are present, handle each one separately. In a monorepo, also check the workspace folders, because manifests can sit below the root.
+
+<!-- END_SECTION:ecosystem-detection.md -->
 
 ## Step 3: Search for All Usages
+
+<!-- BEGIN_SECTION:usage-search.md -->
 
 Search the **entire codebase** for every reference to the target package. Be thorough - check all of the following:
 
@@ -95,141 +106,55 @@ Search beyond just source code:
 - Dockerfiles
 - Documentation that references the package as a runtime dependency
 
-### Build the Usage Map
-
-**This is what distinguishes dep-replace from dep-cleanup.** For each call site, record:
-
-- The **file path and line number**
-- The **specific APIs used** (named imports, method calls, constructor invocations)
-- The **usage pattern** (e.g., "uses `merge` for deep object merging", "uses `format` for date formatting")
-
-This usage map drives the migration - it tells you exactly what API surface needs to be replaced.
-
-```text
-Usage map for 'lodash':
-
-  src/utils/helper.ts:14 — import { merge, cloneDeep } from 'lodash'
-    - merge (deep object merge, called with 2 args)
-    - cloneDeep (object cloning)
-
-  src/api/handler.ts:3 — import { get, set } from 'lodash'
-    - get (nested property access with dot-path)
-    - set (nested property assignment with dot-path)
-
-  src/components/Table.tsx:8 — import { sortBy, groupBy } from 'lodash'
-    - sortBy (array sorting by key)
-    - groupBy (array grouping by key)
-
-Unique APIs used: merge, cloneDeep, get, set, sortBy, groupBy (6 total)
-```
+<!-- END_SECTION:usage-search.md -->
 
 ## Step 4: Report Findings
 
-Present ALL findings to the user with the full usage map:
+Present ALL findings to the user with file paths and line numbers.
+
+### If No Usages Found
+
+Report that the package appears to be unused:
 
 ```text
-**{package-name}** — found {N} usages across {M} files
+**{package-name}** — no usages found
 
-Usage map:
-  {file}:{line} — {import statement}
-    - {api} ({usage pattern})
-    ...
+Searched {N} files across the codebase. No direct imports, indirect references,
+or configuration usage detected.
 
-Unique APIs used: {list} ({count} total)
+Proceeding with removal.
 ```
 
-If the package has zero usages, suggest using `/socket-dep-cleanup` instead (it's unused, not needing replacement).
+Then proceed to Step 5 (removal).
 
-## Step 5: Determine Replacement Strategy
+### If Usages Found
 
-Present three strategies in priority order. If the user already specified a replacement package, skip to Strategy B with that package pre-selected.
-
-### Strategy A: `socket-optimize`
-
-If the Socket CLI is installed:
-
-1. Run `socket-optimize <package>` to get optimized replacement suggestions
-2. Present the suggestions to the user with package names, descriptions, and Socket scores
-3. If the user picks one, proceed to Step 6 with that replacement
-
-If the Socket CLI is not installed, mention that `socket-optimize` is available via `/socket-setup` and move to Strategy B.
-
-### Strategy B: Research Alternatives via `/socket-inspect`
-
-1. Research candidate replacement packages - use knowledge of the ecosystem to identify 2-4 alternatives
-2. For each candidate, gather via `/socket-inspect`:
-   - Socket score and alerts
-   - Number of dependencies
-   - Package size
-   - Maintenance status (last publish date, open issues)
-3. Build an **API compatibility table** showing which APIs from the usage map each candidate supports:
+Show every usage location:
 
 ```text
-API Compatibility:
+**{package-name}** — found {N} usages
 
-| API Used        | dayjs         | date-fns      | luxon         |
-|-----------------|---------------|---------------|---------------|
-| format()        | .format()     | format()      | .toFormat()   |
-| parse()         | dayjs()       | parse()       | DateTime.fromFormat() |
-| diff()          | .diff()       | differenceIn*()| .diff()      |
-| add()           | .add()        | add*()        | .plus()       |
-| isValid()       | .isValid()    | isValid()     | .isValid      |
+Direct imports:
+  - src/utils/helper.ts:14 — import { merge } from '{package-name}'
+  - src/api/handler.ts:3 — const pkg = require('{package-name}')
 
-Coverage: dayjs 5/5, date-fns 5/5, luxon 5/5
+Indirect usage:
+  - package.json:8 — "build": "{package-name} src/"  (CLI tool in scripts)
+  - .eslintrc.json:5 — referenced as plugin shortname
+
+Total: {N} locations in {M} files
 ```
 
-1. Present the comparison and let the user pick a replacement
+Then ask the user: **"This package is used in {N} locations. Do you still want to remove it?"**
 
-### Strategy C: Inline Elimination
+- If the user says **yes**, proceed to Step 5 (removal), which includes removing import statements and dead code
+- If the user says **no**, stop and report that the package is in use
 
-Suitable when ALL of the following are true:
+## Step 5: Full Removal
 
-- The package implements less than ~50 lines of logic
-- The package has no or minimal transitive dependencies
-- Only 1-3 APIs from the package are used in the codebase
+### 5a. Uninstall via Package Manager
 
-If the package qualifies:
-
-1. Propose an inline implementation for each used API
-2. Show the user the proposed code
-3. If approved, the inline code will be placed in a local utility file during Step 6
-
-**Always ask user approval before proceeding with any strategy.**
-
-## Step 6: Execute the Migration
-
-### 6a. Install Replacement Package (Strategies A & B)
-
-| Ecosystem | Install Command                                                         |
-| --------- | ----------------------------------------------------------------------- |
-| npm       | `npm install {package}`                                                 |
-| pnpm      | `pnpm add {package}`                                                    |
-| yarn      | `yarn add {package}`                                                    |
-| PyPI      | `pip install {package}` or add to `requirements.txt` / `pyproject.toml` |
-| Cargo     | `cargo add {package}`                                                   |
-| Bundler   | Add to `Gemfile`, then `bundle install`                                 |
-| Maven     | Add `<dependency>` to `pom.xml`, then `mvn dependency:resolve`          |
-| NuGet     | `dotnet add package {package}`                                          |
-| Go        | `go get {package}`                                                      |
-
-For Strategy C (inline), skip this step.
-
-### 6b. Rewrite Import Statements
-
-- **Strategies A & B**: Update all import/require statements to use the new package name and its API surface
-- **Strategy C**: Replace imports with a reference to the new local utility file (e.g., `import { isOdd } from './utils/is-odd'`)
-
-For Strategy C, create the local utility file with the inline implementation.
-
-### 6c. Rewrite API Call Sites
-
-Using the usage map from Step 3, rewrite each call site:
-
-- **Rename APIs** if the replacement uses different names (e.g., `moment.format()` → `dayjs.format()`)
-- **Adjust signatures** if the replacement has different parameter orders or types
-- **Handle behavioral differences** - note any cases where the replacement behaves differently and add comments or adapter code
-
-### 6d. Remove Original Package
+<!-- BEGIN_SECTION:dependency-removal.md -->
 
 | Ecosystem | Removal Command                                                                                                                 |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -243,51 +168,48 @@ Using the usage map from Step 3, rewrite each call site:
 | NuGet     | `dotnet remove package {package}`                                                                                               |
 | Go        | Edit `go.mod` to remove the entry, then `go mod tidy`                                                                           |
 
-### 6e. Handle `@types/*` Packages
+<!-- END_SECTION:dependency-removal.md -->
 
-- Remove `@types/{old-package}` if it exists in devDependencies
-- Install `@types/{new-package}` if the replacement needs it and it exists
+### 5b. Remove Import Statements
 
-### 6f. Clean Up Config References
+Delete all import/require statements for the removed package across the codebase.
 
-Update any configuration files that reference the old package:
+### 5c. Remove Dead Code
+
+If any code blocks exist solely to use this package (e.g., a utility function that wraps the package, a middleware that depends entirely on it), remove that dead code too. Be conservative - only remove code that has no other purpose.
+
+### 5d. Clean Up Config References
+
+Remove references from configuration files:
 
 - ESLint/Babel/Jest/Prettier plugin lists
 - Build tool config (webpack loaders, Vite plugins, etc.)
 - `package.json` scripts that use the package's CLI
 - PostCSS/Tailwind plugin lists
 
-## Step 7: Verify
+### 5e. Remove Associated `@types/*`
+
+If the removed package has a corresponding `@types/{package}` in devDependencies, remove that too (using the same package manager uninstall command).
+
+## Step 6: Verify
 
 Follow the standard build & test verification workflow:
 
 1. **Build the project** using its standard build command
-2. **Run the test suite** to catch any issues with the replacement
-3. **Search for leftover references** to the old package name across the codebase
-4. If something fails, **revert all changes** - restore the original package, revert code changes, and report the failure to the user
+2. **Run the test suite** to catch any runtime dependency on the removed package
+3. If something fails, identify what broke, re-add the package using the package manager's install/add command, and report the failure to the user
 
 ## Error Handling
 
-- **Build or tests fail after migration**: Check error messages to identify whether the issue is a missing API, a behavioral difference, or a type mismatch. Revert all changes and report the specific incompatibility.
-- **No suitable replacement found**: Report that no alternative meets the criteria. Suggest the user check Socket's package page for more options or consider whether the dependency is truly needed.
-- **Replacement package has worse Socket score**: Warn the user that the replacement may introduce new risks. Let them decide whether to proceed.
-- **Partial API coverage**: If no single replacement covers all used APIs, report the gap and let the user decide - they may want to use multiple packages or inline the uncovered APIs.
-- **`socket-optimize` not available**: Fall back to Strategy B (manual research).
-
-## How This Differs from /socket-dep-cleanup
-
-| Aspect           | /socket-dep-cleanup               | /socket-dep-replace                                   |
-| ---------------- | --------------------------------- | ----------------------------------------------------- |
-| **Goal**         | Remove an unused dependency       | Swap a used dependency for an alternative             |
-| **Precondition** | Package is (suspected) unused     | Package IS used but needs replacement                 |
-| **Usage search** | Determines IF the package is used | Builds a detailed map of WHAT APIs are used           |
-| **Code changes** | Remove dead imports and code      | Rewrite imports and call sites to use the replacement |
-| **Outcome**      | Fewer dependencies                | Same or fewer dependencies, different package         |
+- **Build or tests fail after removal**: Identify which removed code or missing module caused the failure by checking error messages. Re-add the package with the package manager's install/add command, restore removed code, and report that the package is still needed.
+- **Package manager removal command fails**: The package may already have been removed from the lock file but still referenced in the manifest, or vice versa. Try manually editing the manifest file and re-running the package manager's install command.
+- **False positive - package appears unused but is required**: Some packages are loaded dynamically, used as peer dependencies, or referenced only in build/CI scripts. When the search in Step 3 finds no usages but removal breaks the build, re-add the package and flag it as indirectly required.
 
 ## Tips
 
-- For large migrations (many call sites or complex API differences), use subagents to parallelize the rewrite across files
-- Run `/socket-scan` after replacement to verify the new dependency's security posture
-- When replacing a package used across many files, consider creating a thin adapter module first, then swapping the implementation behind it
-- For Strategy C (inline), keep the utility file small and well-tested - don't inline complex logic
-- If the user isn't sure which replacement to pick, Strategy B's API compatibility table helps make an informed decision
+- Start with `devDependencies` - removing unused dev dependencies is lower risk than production ones
+- When in doubt about indirect usage, flag it as "possibly used" rather than "definitely unused"
+- Some packages are used only in CI, deployment scripts, or editor configs - the search in Step 3 covers these
+- For PyPI, consult the package metadata on pypi.org if the import name is unclear
+- For monorepos, check usage across all workspaces before removing a root dependency
+- After cleanup, use the `/socket-scan` skill to verify no issues remain in the dependency set
