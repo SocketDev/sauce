@@ -88,7 +88,9 @@ The only documented flag is `sfw --help`. Do not rely on other flags such as `--
 
 ## Step 2: Clear Local Package Caches
 
-`sfw` only sees network requests. A package already in the local cache installs without a check. Before the first protected install on a machine, or after a scare, clear the cache for the package manager in use:
+`sfw` only sees network requests. A package already in the local cache installs without a check. Before the first protected install on a machine, or after a scare, check whether the package in question is cached, then clear the cache for the package manager in use.
+
+Do not clear a cache without asking. Tell the user what you found and that clearing a shared cache forces every project on the machine to download its packages again, which is slow offline and can pull newer versions where a lockfile does not pin them. Run a command below only after the user agrees:
 
 | Package manager | Clear the cache                                            |
 | --------------- | ---------------------------------------------------------- |

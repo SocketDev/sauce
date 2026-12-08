@@ -177,7 +177,7 @@ Hand the reachable advisory IDs to `/socket-fix`. Its `--id` flag accepts GHSA I
 pnpm dlx socket fix --id GHSA-xxxx-xxxx-xxxx,GHSA-yyyy-yyyy-yyyy --no-apply-fixes --json
 ```
 
-Let `/socket-fix` apply the changes and verify them. When no fixed version exists, use `/socket-dep-patch` for a Socket patch or `/socket-dep-replace` for a replacement package. Use `/socket-inspect` to look into a flagged package. After fixing, re-run Step 3 and confirm the advisories are gone.
+Show the user the preview first: the advisories, the versions that would change, and the manifest and lockfile paths `/socket-fix` would edit. `/socket-fix` modifies dependency files, so ask for approval, then let it apply the changes and verify them. Do not apply anything the user has not approved. When no fixed version exists, use `/socket-dep-patch` for a Socket patch or `/socket-dep-replace` for a replacement package. Use `/socket-inspect` to look into a flagged package. After fixing, re-run Step 3 and confirm the advisories are gone.
 
 ## Step 7: Clean Up the Report
 
