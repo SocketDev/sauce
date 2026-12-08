@@ -11,9 +11,19 @@ Rules for people and agents who change this repository.
 - `pnpm run type` type-checks the repository and the release-kit.
 - `pnpm run fix` applies lint fixes and formatting.
 
+## Socket deployments
+
+- Local runs talk to production unless `SOCKET_MCP_URL` or `SOCKET_CLI_API_BASE_URL` is set, in the environment or in a gitignored `.env.local` (see `.env.example`). The API tests and the Socket CLI read them. Generation ignores them, so committed files always name production.
+- Never commit the address of a deployment other than production, and never name one in a file, commit, issue, or pull request. The scans in `pnpm run check` and `pre-commit` reject `socket.dev` hosts other than the public ones and any host set in those variables.
+
 ## Generated artifacts
 
-- `pnpm run generate` rebuilds `agents/README.md`, `README.md`, the plugin manifests, and `gemini-extension.json` from `skills/` and `package.json`. Run it after you change a skill, then commit the result. `pnpm run generate:check` fails when they are out of date.
+- `pnpm run generate` inlines shared sections into the skills and rebuilds the `README.md` skills table. `skills/_shared/docs/agent-sign-in.md` is hand-maintained: keep its table in step with how each agent connects to the Socket MCP server.
+
+## Skills
+
+- Each skill is `skills/<name>/SKILL.md`, directly under `skills/`: some agents load skills from only that one level, so discovery rejects a nested `SKILL.md`. Its frontmatter `metadata` sets `category` (the README table group) and `requires` (comma-separated skills it needs, such as `socket-connect` for skills that use the MCP server). Every script finds skills through `scripts/repo/lib/skills.mts`.
+- Text that more than one skill needs lives once in `skills/_shared/docs/<name>.md` and is inlined between `<!-- BEGIN_SECTION:<name>.md -->` and `<!-- END_SECTION:<name>.md -->` markers.
 
 ## Commits
 
@@ -26,7 +36,3 @@ Rules for people and agents who change this repository.
 - This repository is public. Do not commit secrets, tokens, personal home paths, or customer names. The `pre-commit` hook and `pnpm run check` scan for secrets and personal home paths.
 - Default to no code comments. Write comments that describe the present state of the code.
 - Name test fixtures with fictional names.
-
-## Releases
-
-- Set the version in `.claude-plugin/plugin.json`, run `pnpm run generate`, and merge. Then run the `ci: publish claude marketplace` workflow, first with `dry-run: true`. It tags `v<version>` and creates the GitHub release.
