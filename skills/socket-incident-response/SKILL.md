@@ -224,7 +224,7 @@ Malware in npm packages usually runs from a `preinstall`, `install`, or `postins
    `pnpm store prune` removes only packages that no project uses, so run it after the bad version is gone from every project on that machine.
 
 3. **Reinstall through the firewall.** Run the install as `sfw npm install` (or `sfw pnpm install`, `sfw pip install ...`). Socket Firewall Free blocks confirmed malware at download time. Use `/socket-firewall` to set it up and to read a block.
-4. **Block it in policy.** Recommend setting the organization's malware alerts to **Block**, and apply the change through `/socket-policy` only after the user approves it. With the block in place, `pnpm dlx socket ci` (or `pnpm dlx socket scan create --report`) and pull request checks fail on it. Use `/socket-policy` to read the policy, and `/socket-pr-alerts` to handle the pull request side.
+4. **Block it in policy.** Recommend setting the organization's malware alerts to **Block**, and if the user approves, use `/socket-policy` to preview and apply the organization-wide change. With the block in place, `pnpm dlx socket ci` (or `pnpm dlx socket scan create --report`) and pull request checks fail on it. Use `/socket-policy` to read the policy, and `/socket-pr-alerts` to handle the pull request side.
 5. **Scan again.** Run `/socket-scan`, or create a scan with a report:
 
    ```shell
