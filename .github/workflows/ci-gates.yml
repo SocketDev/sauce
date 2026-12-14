@@ -35,9 +35,7 @@ jobs:
         with:
           node-version-file: .node-version
           package-manager-cache: false
-      - name: Install pnpm
-        working-directory: ${{ runner.temp }}
-        run: npm install --global --allow-scripts=pnpm pnpm@12.14.0
+      - uses: ./.github/actions/setup-tools
       - run: pnpm install --frozen-lockfile
       - run: pnpm run check
 
@@ -58,9 +56,7 @@ jobs:
         with:
           node-version-file: .node-version
           package-manager-cache: false
-      - name: Install pnpm
-        working-directory: ${{ runner.temp }}
-        run: npm install --global --allow-scripts=pnpm pnpm@12.14.0
+      - uses: ./.github/actions/setup-tools
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build
       - run: pnpm test

@@ -5,16 +5,13 @@ run-name: 'ci: e2e'
 # and the Socket production API.
 #
 # Trigger model:
-#   - pull_request / push to main → run against `codex` only.
-#     Keeps PR cost bounded; the other agents run on demand.
+#   - push to main                  → run against `codex` only.
 #   - workflow_dispatch              → run against the chosen agent
 #     (default `codex`, or `all` for the full matrix).
 #
 # Each agent runs only when its repository credential is available.
 
 on:
-  pull_request:
-    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
@@ -45,6 +42,8 @@ env:
 
 jobs:
   e2e:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    timeout-minutes: 60
     name: E2e (${{ matrix.agent }})
     runs-on: ubuntu-latest
     permissions:
@@ -53,7 +52,7 @@ jobs:
       fail-fast: false
       matrix:
         # On dispatch, honor the input (with `all` fanning out to the
-        # full set). On push/PR, scope to `codex` only — the
+        # full set). On push, scope to `codex` only — the
         # full matrix is a deliberate dispatch-only escape hatch.
         agent: ${{ fromJson( github.event_name == 'workflow_dispatch' &&
           (github.event.inputs.test_agent == 'all' &&
@@ -63,8 +62,8 @@ jobs:
       - name: Check agent credential
         id: agent-credential
         env:
-          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GOOGLE_API_KEY: ${{ matrix.agent == 'gemini' && secrets.GOOGLE_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ matrix.agent == 'codex' && secrets.OPENAI_API_KEY || '' }}
           TEST_AGENT: ${{ matrix.agent }}
         run: |
           case "$TEST_AGENT" in
@@ -88,10 +87,8 @@ jobs:
         with:
           node-version-file: .node-version
           package-manager-cache: false
-      - name: Install pnpm
+      - uses: ./.github/actions/setup-tools
         if: steps.agent-credential.outputs.available == 'true'
-        working-directory: ${{ runner.temp }}
-        run: npm install --global --allow-scripts=pnpm pnpm@12.14.0
       - run: pnpm install --frozen-lockfile
         if: steps.agent-credential.outputs.available == 'true'
 
@@ -101,8 +98,8 @@ jobs:
           RUN_E2E: '1'
           TEST_AGENT: ${{ matrix.agent }}
           SOCKET_API_TOKEN: ${{ secrets.SOCKET_API_TOKEN_FOR_CLI_AND_SFW }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          OPENAI_API_KEY: ${{ matrix.agent == 'codex' && secrets.OPENAI_API_KEY || '' }}
+          GOOGLE_API_KEY: ${{ matrix.agent == 'gemini' && secrets.GOOGLE_API_KEY || '' }}
         run: |
           case "$TEST_AGENT" in
             claude-code) agent_package='@anthropic-ai/claude-code@2.1.198' ;;
