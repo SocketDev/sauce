@@ -1,0 +1,531 @@
+{
+  "files": [
+    {
+      "channels": ["common"],
+      "path": "_shared/cli-flags.mts",
+      "sha256": "be6d108ee8892185ef0db8f717996e81664c565dbb0c27442e7b5c80faaedc62"
+    },
+    {
+      "channels": ["common"],
+      "path": "_shared/human-gate.mts",
+      "sha256": "98e800a36b303409b50ecefc5bbcafac9afbea52a9172ac9ab3459e949949008"
+    },
+    {
+      "channels": ["common"],
+      "path": "_shared/is-main-module.mts",
+      "sha256": "f0b0e8d5fbf0e139c52a425f3c4ca7fd60500538e6020b21298b70f7d0042bda"
+    },
+    {
+      "channels": ["common"],
+      "path": "_shared/lifecycle-scripts.mts",
+      "sha256": "7588329136d54326bfac9c630a6b6f3a38c2b6794ae007a3db0ad2d0892aa7c1"
+    },
+    {
+      "channels": ["common"],
+      "path": "_shared/mirror-lock.mts",
+      "sha256": "22bcf60e975f1ef5c439aef340f0418881c1124699922635d66ccccea7e333b5"
+    },
+    {
+      "channels": ["common"],
+      "path": "_shared/pack-files.mts",
+      "sha256": "eb028efa7c65922e4b183db5fcf6503d86ce2f46116d1613ad7881d7853f4347"
+    },
+    {
+      "channels": ["common"],
+      "path": "_shared/playwright-law.mts",
+      "sha256": "d14f75bc6842a05850f8c02e7cd473208f8c747df624452d54dc2367d5237fa8"
+    },
+    {
+      "channels": ["common"],
+      "path": "_shared/release-gap-recovery.mts",
+      "sha256": "831df22f79dc0dc3887f570db9a81ca73d73b81b04a56f6876d539942244304b"
+    },
+    {
+      "channels": ["common"],
+      "path": "_shared/release-subject.mts",
+      "sha256": "c02fa55c6740b482e3b3c511ad4eea5e335cc4096d24f981c067c8d2da2cb710"
+    },
+    {
+      "channels": ["common"],
+      "path": "_shared/run-main.mts",
+      "sha256": "fc23aec8a709ba6143738cf656401a25de30321e0c2429e92a3cb76721d99ca9"
+    },
+    {
+      "channels": ["common"],
+      "path": "_shared/tar-executable.mts",
+      "sha256": "662a382eecb6652af9965467055db18ede47cdd2a958d1a8f84bbcedec70c4e1"
+    },
+    {
+      "channels": ["common"],
+      "path": "_shared/unix-path.mts",
+      "sha256": "00c75f6df554aa218bad525abd7e51e39a7438216ae9236b42b33b138a3c9b5d"
+    },
+    {
+      "channels": ["common"],
+      "path": "bootstrap.mts",
+      "sha256": "cb11115536ccec9b4dda6d6f043a164bb88a8c296c41866a9472bcb43bec3bf8"
+    },
+    {
+      "channels": ["common"],
+      "path": "bootstrap/config.mts",
+      "sha256": "c765bc98ed6838956d7ffc86732b865f689230b858982bcd89c710c666dc0000"
+    },
+    {
+      "channels": ["common"],
+      "path": "bootstrap/gates.mts",
+      "sha256": "750f770d1c096c6bbe8a4bc288a093e58ae69522d078fbe4edd07841999ad245"
+    },
+    {
+      "channels": ["common"],
+      "path": "bootstrap/plan.mts",
+      "sha256": "b2e5f693e96171e0e0bce36732c2d16babcb7287556805d9dd3209c6c26ee3b7"
+    },
+    {
+      "channels": ["common"],
+      "path": "bootstrap/render.mts",
+      "sha256": "9691ac5bb249da5f0a9eb9d067d1218a834b9064f12c76e104f7e54a12f3b3fa"
+    },
+    {
+      "channels": ["common"],
+      "path": "bootstrap/run-step.mts",
+      "sha256": "46c74d263fc136f21677e3a13633402542b341fd22e96c39d917b0181cd27d63"
+    },
+    {
+      "channels": ["common"],
+      "path": "bootstrap/seams.mts",
+      "sha256": "4317d2d24284c8508dcf7f31869135bb7295c48b4ef295905fe5bb50667ee137"
+    },
+    {
+      "channels": ["common"],
+      "path": "bootstrap/state.mts",
+      "sha256": "3465e4dda9240a2578c6c53e35dcbe8fa10f7f9ca7ada34bc6dd375b709f5ad0"
+    },
+    {
+      "channels": ["common"],
+      "path": "bootstrap/step-registry.mts",
+      "sha256": "8d40154820650bc5d725ad939e7694f67a33af95b23f194a224cf07e18cba291"
+    },
+    {
+      "channels": ["common"],
+      "path": "bootstrap/steps/github-env.mts",
+      "sha256": "0c1d2f9b32aae372cce64c22d80c8449610c7780445542135505ed546259ebb9"
+    },
+    {
+      "channels": ["common"],
+      "path": "bootstrap/steps/npm-access-permissive.mts",
+      "sha256": "5415b7a4f3873d52cc275f28b70697327025f6c79c8240c25c56e486bb32fca0"
+    },
+    {
+      "channels": ["common"],
+      "path": "bootstrap/steps/npm-access-staged-only.mts",
+      "sha256": "a41bf689ced8a6c9799338faa6db4572a79946ea5b23579ff669196ef48fe1c0"
+    },
+    {
+      "channels": ["common"],
+      "path": "bootstrap/steps/placeholder.mts",
+      "sha256": "c0dc1911d022e5fc11f106515c790234ab35aa006efa23600d92b1911b79e710"
+    },
+    {
+      "channels": ["common"],
+      "path": "bootstrap/steps/preflight.mts",
+      "sha256": "496f8b17f60c4caedf22b00cbd0e80640a65c1d1b392c2ff984522769d3baf59"
+    },
+    {
+      "channels": ["common"],
+      "path": "bootstrap/steps/staged-config.mts",
+      "sha256": "fe9cbfc632ea94c13ac81abaf0dd269ef8ce02afa22792423a76629e3f869c5d"
+    },
+    {
+      "channels": ["common"],
+      "path": "bootstrap/steps/trusted-publisher.mts",
+      "sha256": "f341d8efbe3190bcb4c2f83efea71da94bbc112f4e55eec3c010792caeb571d1"
+    },
+    {
+      "channels": ["common"],
+      "path": "bootstrap/steps/verify.mts",
+      "sha256": "1f01f4044aa50f8b449be3b360c43cbb6ce5c470ebb709e16ee1207a35ce4727"
+    },
+    {
+      "channels": ["brew"],
+      "path": "brew-publish.mts",
+      "sha256": "19a585c453be40d2d480f141dab1f1c9b45a4274103ccea022bb3f712332f9a7"
+    },
+    {
+      "channels": ["crates"],
+      "path": "cargo-publish.mts",
+      "sha256": "90d83f4ce0527baae7aa200700a3314d8ea12e1e5c4bda3601e18e82e18aae52"
+    },
+    {
+      "channels": ["common"],
+      "path": "constants/npm-registry.mts",
+      "sha256": "2a779de6ba91e28e532139274861507b3d0f6c93dd8212573be9ab63ce034ab0"
+    },
+    {
+      "channels": ["github-release"],
+      "path": "create-release.mts",
+      "sha256": "8e905b52d7bfbac45660b1496c619e9dae0e9dd264222f37e2e3c85b0038ef28"
+    },
+    {
+      "channels": ["github-release"],
+      "path": "github-release.mts",
+      "sha256": "c2c7c7c73e5d2eb8ade05fa1735c31bc39fe1e05972b7697f8157f5eaec20143"
+    },
+    {
+      "channels": ["brew"],
+      "path": "lib/commit-via-github-api.mts",
+      "sha256": "8ada13e4a78345b3a4b259aed06becfc3c1830c21f1c8f985ea0c923328ab24d"
+    },
+    {
+      "channels": ["common"],
+      "path": "lib/github-git-refs.mts",
+      "sha256": "bfa1db1c50ca08a36671d8d019324e95c111e53792f3e2f82d3eba0d378ff8ed"
+    },
+    {
+      "channels": ["common"],
+      "path": "lib/release-anchor.mts",
+      "sha256": "4041dd4c53dd631962a398fe464f08af5dcba0b8defd4edd6a432da8b4852e88"
+    },
+    {
+      "channels": ["github-release"],
+      "path": "lib/release-checksums/core.mts",
+      "sha256": "b40591789a07687c68e25beeac6eb8c0e1c6417df25b96df0cd2507add89f355"
+    },
+    {
+      "channels": ["github-release"],
+      "path": "lib/release-checksums/producer.mts",
+      "sha256": "7ed2e77c70f2be8a55e37de0ec7ddce3a51fe70e85529944eed88eb204b0273a"
+    },
+    {
+      "channels": ["common"],
+      "path": "lib/verify-release-hashes.mts",
+      "sha256": "d87cd1a0f89ec02cdd1162a32c33e8b549b05fed3372f8dfe1f669ce84155d3b"
+    },
+    {
+      "channels": ["common"],
+      "path": "lib/workspace-yaml.mts",
+      "sha256": "f198da30409e89fcef0360a1a7dd19eb6ab1a4c3b0b76c5c38f4686c03f2d1e8"
+    },
+    {
+      "channels": ["npm"],
+      "path": "npm-publish.mts",
+      "sha256": "1b3dad3ac432f45ec01cfc4496f6447bb3056b981f99e43e4976020651e68d4e"
+    },
+    {
+      "channels": ["npm"],
+      "path": "npm-web-auth.mts",
+      "sha256": "12c2f81703ea21ac99ddfc24742cd32add27b1a66cb6fef32a1a19472034bb70"
+    },
+    {
+      "channels": ["common"],
+      "path": "paths.mts",
+      "sha256": "739fcbad80f0555077f2149c0aa10bed2f63201f99d55a68af543c79012a04e6"
+    },
+    {
+      "channels": ["brew"],
+      "path": "publish-infra/brew/formula.mts",
+      "sha256": "e2bcdfc68ff9b3154bfa5e1fc23cff1f64493b982cea8ae8649110b295da2356"
+    },
+    {
+      "channels": ["brew"],
+      "path": "publish-infra/brew/shared.mts",
+      "sha256": "f2872642f6e7f2834fa0f312a6db84614e308130adb50292ea65358c95069063"
+    },
+    {
+      "channels": ["brew"],
+      "path": "publish-infra/brew/tap.mts",
+      "sha256": "ea9f8df58324a1ca3c9d73a00957d527750d19dc83725335b70177213eaefced"
+    },
+    {
+      "channels": ["crates"],
+      "path": "publish-infra/cargo/approve.mts",
+      "sha256": "6782977f78977669e3a4e50af2763eef7c2b5026830bd12ce5c2bb7720b7f2ee"
+    },
+    {
+      "channels": ["crates"],
+      "path": "publish-infra/cargo/placeholder.mts",
+      "sha256": "3acd03da7f35e7baa9d6ec41e2f60be92a81df80a1cc98c476f88a9dc4114f66"
+    },
+    {
+      "channels": ["crates"],
+      "path": "publish-infra/cargo/registry.mts",
+      "sha256": "a159aace49bbe41811ccae004066175adc0c0539ed4f586d8620ede994817da3"
+    },
+    {
+      "channels": ["crates"],
+      "path": "publish-infra/cargo/shared.mts",
+      "sha256": "ba265d451e20199a69c8b887c45989f919269740854953525374b1b78544bab8"
+    },
+    {
+      "channels": ["crates"],
+      "path": "publish-infra/cargo/staged.mts",
+      "sha256": "94a8cd9beefb10d5bb46299d73f119cf924407bebe539ed4c1aba993c86ed75b"
+    },
+    {
+      "channels": ["crates"],
+      "path": "publish-infra/cargo/trusted-publisher-runtime.mts",
+      "sha256": "cbd601be8abe309f3293c7d8195d8470970d8789920fa0fb011bc5f5a252c9dc"
+    },
+    {
+      "channels": ["crates"],
+      "path": "publish-infra/cargo/trusted-publisher-shape.mts",
+      "sha256": "e9a3fba03db6a16defe449f24892a507597cd528e856b8c216a6fa3384927e59"
+    },
+    {
+      "channels": ["crates"],
+      "path": "publish-infra/cargo/trusted-publisher.mts",
+      "sha256": "618c366cddf183863bd37e91c19c9d4cb27a25fb6dfce94c8c675859538af480"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/access-page.mts",
+      "sha256": "0b28b8109b292f59d3d8efe7bc9c88c6165032685a4cd96e3cbf85619e14ed5e"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/access-parse.mts",
+      "sha256": "7425176ec0b75e128ea327910dd59fca76ebc9b5130d8bde97dfc04c6101f95c"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/access-plan.mts",
+      "sha256": "7cea496db6c634949910ccae8be448ed16f486d985a671d1cfb644078889aa8a"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/approve-choices.mts",
+      "sha256": "0ecc5c131f1d2b7559c2ab472ce6ead3a8a198e704c8b3ebafdfd6863d9aa40c"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/approve.mts",
+      "sha256": "84583f4507e184469641dee69f0a6f3abafd5a4bd34367aa31c70964ec384e3c"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/auth-identity.mts",
+      "sha256": "c230647c9a38bb425a2e3e0b72cb76b288a9f07ca24bc2a157b9c4e768d769c6"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/backfill.mts",
+      "sha256": "90fdd2e0a20a44fd28b9f30f9aed3efdc2635d7cd982ed496ab6c3b42440d545"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/browser-session.mts",
+      "sha256": "5f9a3ccdb32c656c7dc0e7a96b84bae8bfe7c8ab43e40c302915c00189332e4d"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/browser-sign-in.mts",
+      "sha256": "cf93c7da823a5f6b469d92e06f6a6a27c54ca257668b1693112dab82a1559c4d"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/login.mts",
+      "sha256": "6f7bf742e6093b305daf35bf35aa5062e83bb78035844654f331e19349b5cf85"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/pack-manifest.mts",
+      "sha256": "5a9c2ad577daf879bae5d40eb25100062c27f72969a28cec050fbdcb97472ce5"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/pack-preflight.mts",
+      "sha256": "cc33075af4dd7d18076366261dfcb1925f84da7cb9fa0fdf9dee8d992d8f69aa"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/pinned-npm.mts",
+      "sha256": "77e424fb2e905b221b2f4a7dc43fd6ccb01f8aa60368b093f8110f08c8db1874"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/placeholder.mts",
+      "sha256": "700ae4a6c4d77c829274bd92dc1ecd77dea3f84f8fee14a80f511c356c23f395"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/provenance.mts",
+      "sha256": "124eba37382fcfcc3b379d5bce3d461ea2f7d49f56dd9a124cf59bc2d3fb38af"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/registry.mts",
+      "sha256": "fd2488be25ebdf8cf20ddf71c1d5514847ed442bdc793d2f33d00273f54e3507"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/scan-threat.mts",
+      "sha256": "55cc49ad836bdb715b5999ffa51a3effb684e5cdaefdf54a101ec8f6bc30c284"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/scan.mts",
+      "sha256": "088206d209f75f58c7ce5cac83d9eaab194d4047ab94d2a395d4bdc0812e7847"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/shared.mts",
+      "sha256": "a32c017f8bc26db1ac218ca76aa681856ea084ce3cf97444695cae21b4e6496a"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/staged-browser-parse.mts",
+      "sha256": "ee6f53145cf6a239b31d87bf0754d6b239224d0510577f872235df72740ba07d"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/staged-browser-read.mts",
+      "sha256": "c8ffc9c9c7763f3f50a2eeed9bb2293505401765dc9b2a493b6ab4f69f11a74f"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/staged-verify.mts",
+      "sha256": "c452ae9631065d1e9447ff08a3b7d803c9ff3b3410e5b964985e24d6870bc0b4"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/staged-workspace-verify.mts",
+      "sha256": "dcb9f0a666164b1e24743bc34e60a9cc81b9aaa222ed2be1e9ff1dedd0b97deb"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/staged-workspace.mts",
+      "sha256": "d895186e81d0b6fc5df1368bd486f6913424fbc4bb5f8c22bb95a2dea7406ecd"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/staged.mts",
+      "sha256": "49dd9f7082b68225ebb7819c8adbe0ab22d33f9f8223abd2316a8057b4b69fd6"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/threat-scan.mts",
+      "sha256": "9428fcdc920a700ccd545651d0fdc21770b7cd5206d9d704875fe04d95d07207"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/trust-sweep.mts",
+      "sha256": "cbc6e95788dc97d82f1c5882d73d93912b89cbb07e10a3e1ef495d937d25ed7a"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/trusted-publisher-browser.mts",
+      "sha256": "65d1e54a4a2827e644ffa93f0a57bcb117cd2712b458ba4d73c75695b91b60a2"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/trusted-publisher-page.mts",
+      "sha256": "a9dc15bceaaaa616491344c454f2689f2749e44d263875831c3a6e0fb997af86"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/trusted-publisher-parse.mts",
+      "sha256": "7cd59c729f40854f19f6e375534f50db4e38cddf0ab5dfd3fa288f5121bab93e"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/trusted-publisher-plan.mts",
+      "sha256": "f70de52ea770c3ca44fc2f7833915782d952abd95f5203bd7096eb0dad766b9b"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/workspace-plan.mts",
+      "sha256": "09a9db1c7a22fbc7550f4be4483a90dd69540ad2e86e74f425b097ad27be5970"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/npm/workspace.mts",
+      "sha256": "3544a199027b4fbd36c762dbcf4159b42694a58c50809184d5409fd89cbe629c"
+    },
+    {
+      "channels": ["common"],
+      "path": "publish-infra/pin-readme.mts",
+      "sha256": "ae683ff4a9373f11227376033f7ecb7fabc251952e70f4a0de0af5e8f5057012"
+    },
+    {
+      "channels": ["common"],
+      "path": "publish-infra/reconcile.mts",
+      "sha256": "f53ff723d8bdd52f8677e578034e1bf6e918f6b55b6fa1ba7448c7e6e9563915"
+    },
+    {
+      "channels": ["common"],
+      "path": "publish-infra/release.mts",
+      "sha256": "4af4af0b9638e1cd2f56d93918c0233a835312cf41c4b2c935f2f553478af0e4"
+    },
+    {
+      "channels": ["common"],
+      "path": "publish-infra/shared.mts",
+      "sha256": "037925a11cfaa92ea6dbcbcefaeece793cbbd499512ed693b608a75f1bc42c50"
+    },
+    {
+      "channels": ["npm"],
+      "path": "publish-infra/socket-oauth.mts",
+      "sha256": "9b7b2ceb8bd4adb885285586f50bd7f0d21c317d919828c9179be28975e3c008"
+    },
+    {
+      "channels": ["github-release"],
+      "path": "registry-liveness-gate.d.mts",
+      "sha256": "123aac608cb91504dcfd4400254c68f1f8d2fac858d75cdd689890ff15adaee6"
+    },
+    {
+      "channels": ["github-release"],
+      "path": "registry-liveness-gate.mjs",
+      "sha256": "ce95a5497f8dc554a07e260e9ca01ae2754b4cbb2f308c3fc188eacb3236bd03"
+    },
+    {
+      "channels": ["brew"],
+      "path": "templates/actions/socket-release-app-token/action.yml",
+      "sha256": "7c4a695a2e9e5c037b8e774b82b44cb143389d9d81afe86545a9936f294e4305"
+    },
+    {
+      "channels": ["brew"],
+      "path": "templates/actions/socket-release-app-token/mint-app-installation-token.mjs",
+      "sha256": "157f00caeffa4ce61dc860bd617ab9b7faf4e851c68da3f30bd869547876354b"
+    },
+    {
+      "channels": ["common"],
+      "path": "templates/config/socket-release.json",
+      "sha256": "df46d685481503ce0975a34ef83ee6e6da6d7a46322ed7c1147d8ba75197b306"
+    },
+    {
+      "channels": ["common"],
+      "path": "templates/gitignore-block.txt",
+      "sha256": "2b1ae4294d094204fedf45660f48fa5f3dbfedf45ad93f672cae0a87d3c9ed44"
+    },
+    {
+      "channels": ["brew"],
+      "path": "templates/workflows/brew-publish.yml",
+      "sha256": "4f672bac3d41e5f02c639be985a5e66a0d157091ec0db87ad27220120190c574"
+    },
+    {
+      "channels": ["crates"],
+      "path": "templates/workflows/cargo-publish.yml",
+      "sha256": "e9f54519c6429a95c5a5bf94107ca79bab6e34343d2d197a7f93d587350bcc8f"
+    },
+    {
+      "channels": ["github-release"],
+      "path": "templates/workflows/github-release.yml",
+      "sha256": "5fcfb8711bc244c2b693aadd5573743b3ca78af4c06fec2115116afa0bd6b364"
+    },
+    {
+      "channels": ["npm"],
+      "path": "templates/workflows/npm-publish.yml",
+      "sha256": "0d7150264dacec8cb561e5fb9641c2a126f5245d7c7daefe8a74169a810676e4"
+    },
+    {
+      "channels": ["common"],
+      "path": "util/napi-targets.mts",
+      "sha256": "1dd2c459749ced21fb64748b03fbcb7287e1a42bfaf3f355274159ccbbc5b95b"
+    },
+    {
+      "channels": ["brew"],
+      "path": "util/pack-app-triplets.mts",
+      "sha256": "053c4a9201d48d531677da7bafc91b1c2882dbe0c3205c97622a0a2d8c2bcf85"
+    }
+  ],
+  "kitVersion": "0.1.0",
+  "schemaVersion": 1
+}

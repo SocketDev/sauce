@@ -1,0 +1,75 @@
+/**
+ * @file Emit `lockstep.schema.json` from the TypeBox schema. The TypeBox schema
+ *   in `scripts/repo/lockstep/schema.mts` is the source of truth. TypeBox
+ *   schemas are JSON Schema natively — no conversion library needed, just
+ *   serialize the schema object and add the draft-2020-12 meta headers. Run via
+ *   `pnpm run lockstep:emit-schema` when the schema changes.
+ */
+
+import { writeFileSync } from 'node:fs'
+import path from 'node:path'
+import process from 'node:process'
+
+import { errorMessage } from '@socketsecurity/lib-stable/errors/message'
+import { getDefaultLogger } from '@socketsecurity/lib-stable/logger/default'
+import {
+  getDefaultFormatting,
+  stringifyWithFormatting,
+} from '@socketsecurity/lib-stable/json/format'
+import { spawn } from '@socketsecurity/lib-stable/process/spawn/child'
+
+import { REPO_ROOT } from '../paths.mts'
+import { LockstepManifestSchema } from './schema.mts'
+import { isMainModule, runMain } from '../util/main.mts'
+import type { ScriptMeta } from '../util/main.mts'
+
+const logger = getDefaultLogger()
+
+const rootDir = REPO_ROOT
+const outPath = path.join(rootDir, 'lockstep.schema.json')
+
+export async function main(): Promise<void> {
+  // TypeBox schemas carry JSON Schema shape directly, plus a Symbol-keyed
+  // [Kind] marker that JSON.stringify drops. Spreading the schema first
+  // then layering the canonical $schema / $id / title on top gives a clean
+  // draft-2020-12 document with the Socket-specific headers.
+  const enriched = {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://github.com/SocketDev/lockstep.schema.json',
+    title: 'lockstep manifest',
+    ...LockstepManifestSchema,
+  }
+
+  writeFileSync(
+    outPath,
+    stringifyWithFormatting(enriched, getDefaultFormatting()),
+    'utf8',
+  )
+
+  // Run oxfmt on the output so the file matches what oxfmt would
+  // produce. Without this, `pnpm run check` (which runs oxfmt over the
+  // tree) would flag the emitted schema as drifted.
+  await spawn('pnpm', ['exec', 'oxfmt', outPath], {
+    cwd: rootDir,
+    stdio: 'inherit',
+  })
+
+  logger.success(`wrote ${path.relative(rootDir, outPath)}`)
+}
+
+export const SCRIPT_META: ScriptMeta = {
+  describe: 'emits the lockstep manifest schema',
+  help: 'Usage: node scripts/repo/lockstep-emit-schema.mts',
+  json: 'result',
+}
+
+if (isMainModule(import.meta.url)) {
+  runMain(
+    () =>
+      main().catch((e: unknown) => {
+        logger.error(errorMessage(e))
+        process.exitCode = 1
+      }),
+    SCRIPT_META,
+  )
+}
