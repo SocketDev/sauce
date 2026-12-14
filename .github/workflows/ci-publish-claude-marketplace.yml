@@ -65,6 +65,7 @@ env:
 
 jobs:
   publish:
+    timeout-minutes: 60
     name: Publish v${{ github.run_number }}
     runs-on: ubuntu-latest
     permissions:
@@ -77,9 +78,7 @@ jobs:
         with:
           node-version-file: .node-version
           package-manager-cache: false
-      - name: Install pnpm
-        working-directory: ${{ runner.temp }}
-        run: npm install --global --allow-scripts=pnpm pnpm@12.14.0
+      - uses: ./.github/actions/setup-tools
       - run: pnpm install --frozen-lockfile
 
       - name: Regenerate artifacts
