@@ -22,16 +22,16 @@ Use the appropriate command to run `socket-patch` based on the project's package
 
 | Package Manager | Run socket-patch                                                                                                                                            |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| npm             | `npx @socketsecurity/socket-patch scan` then `npx @socketsecurity/socket-patch apply`                                                                       |
+| npm             | `./node_modules/.bin/socket-patch scan` then `./node_modules/.bin/socket-patch apply`                                                                       |
 | pnpm            | `pnpm dlx @socketsecurity/socket-patch scan` then `pnpm dlx @socketsecurity/socket-patch apply`                                                             |
-| yarn            | `npx @socketsecurity/socket-patch scan` then `npx @socketsecurity/socket-patch apply`                                                                       |
+| yarn            | `yarn run socket-patch scan` then `yarn run socket-patch apply`                                                                                             |
 | bun             | `bunx @socketsecurity/socket-patch scan` then `bunx @socketsecurity/socket-patch apply`                                                                     |
 | deno            | `deno run npm:@socketsecurity/socket-patch scan` then `deno run npm:@socketsecurity/socket-patch apply`                                                     |
 | Python          | `pipx run socket-patch scan && pipx run socket-patch apply` (if pipx available), else `pip install socket-patch && socket-patch scan && socket-patch apply` |
 | Standalone      | Use a trusted, checksum-verified release then `socket-patch scan && socket-patch apply`                                                                     |
 | GitHub Actions  | `SocketDev/action@v1` with `mode: patch` (preferred - handles scan+apply automatically)                                                                     |
 
-The runners in the table are for a one-off local run. For GitLab, Bitbucket, Docker and other CI, do not fetch the tool at run time: pin `@socketsecurity/socket-patch` in devDependencies, commit the lockfile, and run the locked `./node_modules/.bin/socket-patch` as the sections below show.
+The npm and yarn rows run the locked tool, so the project needs `@socketsecurity/socket-patch` pinned in devDependencies (with the lockfile committed) and installed first: `npm ci --include=dev` for npm, `yarn install` for yarn. The other runners in the table are for a one-off local run. For GitLab, Bitbucket, Docker and other CI, do not fetch the tool at run time: pin it, commit the lockfile, and run the locked `./node_modules/.bin/socket-patch` as the sections below show.
 
 # GitHub Actions (Preferred for GitHub repos)
 
