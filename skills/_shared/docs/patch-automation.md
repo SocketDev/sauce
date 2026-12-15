@@ -28,7 +28,7 @@ Use the appropriate command to run `socket-patch` based on the project's package
 | bun             | `bunx @socketsecurity/socket-patch scan` then `bunx @socketsecurity/socket-patch apply`                                                                     |
 | deno            | `deno run npm:@socketsecurity/socket-patch scan` then `deno run npm:@socketsecurity/socket-patch apply`                                                     |
 | Python          | `pipx run socket-patch scan && pipx run socket-patch apply` (if pipx available), else `pip install socket-patch && socket-patch scan && socket-patch apply` |
-| Standalone      | `curl -fsSL https://raw.githubusercontent.com/SocketDev/socket-patch/main/install.sh \| sh` then `socket-patch scan && socket-patch apply`                  |
+| Standalone      | Use a trusted, checksum-verified release then `socket-patch scan && socket-patch apply`                                                                     |
 | GitHub Actions  | `SocketDev/action@v1` with `mode: patch` (preferred - handles scan+apply automatically)                                                                     |
 
 Use the runner that matches the detected package manager in the sections below: `npx` for npm and yarn, `pnpm dlx` for pnpm, `bunx` for bun.
@@ -49,26 +49,24 @@ Place after `actions/checkout`, before install steps. No `socket-token` is neede
 
 # GitLab CI
 
-Add a step to install `socket-patch` and apply patches after dependency install. Use the appropriate package manager runner (see reference table above):
+For npm, pin `@socketsecurity/socket-patch` in devDependencies and commit the lockfile. Run the locked binary after install.
 
 ```yaml
 before_script:
-  - curl -fsSL https://raw.githubusercontent.com/SocketDev/socket-patch/main/install.sh | sh
-  - npm install
-  - socket-patch scan
-  - socket-patch apply
+  - npm ci --include=dev
+  - ./node_modules/.bin/socket-patch scan
+  - ./node_modules/.bin/socket-patch apply
 ```
 
 # Bitbucket Pipelines
 
-Add a step to install `socket-patch` and apply patches. Use the appropriate package manager runner (see reference table above):
+For npm, pin `@socketsecurity/socket-patch` in devDependencies and commit the lockfile. Run the locked binary after install.
 
 ```yaml
 script:
-  - curl -fsSL https://raw.githubusercontent.com/SocketDev/socket-patch/main/install.sh | sh
-  - npm install
-  - socket-patch scan
-  - socket-patch apply
+  - npm ci --include=dev
+  - ./node_modules/.bin/socket-patch scan
+  - ./node_modules/.bin/socket-patch apply
 ```
 
 # Other CI/CD Systems (Jenkins, CircleCI, Travis, Azure, etc.)
@@ -92,15 +90,15 @@ This auto-adds a postinstall hook to your `package.json` scripts that runs `sock
 
 # Dockerfile Patterns
 
-Add a `RUN socket-patch apply` layer after the install layer. Use the appropriate runner for the project's package manager (e.g. `pnpm dlx` for pnpm, `bunx` for bun):
+For npm, pin `@socketsecurity/socket-patch` in devDependencies and commit the lockfile. Install it in the build stage, then run the locked binary:
 
 ```dockerfile
 FROM node:20-alpine
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci
-RUN pnpm dlx @socketsecurity/socket-patch scan
-RUN pnpm dlx @socketsecurity/socket-patch apply
+RUN npm ci --include=dev
+RUN ./node_modules/.bin/socket-patch scan
+RUN ./node_modules/.bin/socket-patch apply
 COPY . .
 RUN npm run build
 ```
