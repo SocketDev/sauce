@@ -98,7 +98,7 @@ For CI and other non-interactive environments, an organization API token in `SOC
 
 ## Tips
 
-- Never ask the user to paste an API token into the chat. Browser sign-in keeps the credential out of the conversation.
+- Keep API tokens out of chat. Browser sign-in keeps the credential out of the conversation.
 - Do not print credential values to confirm a connection. Call `organizations` instead.
 - Use every organization the sign-in reaches unless the user selects fewer. To reach an organization the sign-in does not cover, sign in again instead of asking for a token.
 - The MCP server and the Socket CLI sign in separately. Being connected over MCP does not make `pnpm dlx socket scan create` work.

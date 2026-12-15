@@ -67,31 +67,19 @@ Query the Socket Batch PURL REST API with the package's PURL (Package URL) to re
 
 **Supported ecosystems:** npm, pypi, go, maven, nuget, rubygems, cargo
 
-<details><summary>The curl call, its auth requirements, and every field to extract</summary>
+<details><summary>Request fields, authentication, and response data</summary>
 
-**API call:**
+Send a JSON POST to `/v0/orgs/{org_slug}/purl` on `api.socket.dev` over HTTPS. Use the selected org and the configured `SOCKET_SECURITY_API_KEY` as a bearer token. Keep the key out of chat, logs, and command arguments. The old `/v0/purl` route is deprecated.
 
-```shell
-curl -X POST https://api.socket.dev/v0/orgs/{org_slug}/purl \
-  -H "Authorization: Bearer $SOCKET_SECURITY_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"purls": ["pkg:<ecosystem>/<name>@<version>"]}'
+Set `Content-Type` to `application/json`. For example, to inspect lodash on npm, send this body.
+
+```json
+{ "purls": ["pkg:npm/lodash@4.17.21"] }
 ```
-
-**Note:** This endpoint requires org access and a `SOCKET_SECURITY_API_KEY`. The old `/v0/purl` endpoint is deprecated (returns empty results since Jan 2026).
 
 **Warning:** The Batch PURL API may be intermittently unavailable (returns 401 or empty responses). If the API call fails, use the CLI fallback in Step 1b below.
 
-For example, to inspect `lodash@4.17.21` on npm:
-
-```shell
-curl -X POST https://api.socket.dev/v0/orgs/{org_slug}/purl \
-  -H "Authorization: Bearer $SOCKET_SECURITY_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"purls": ["pkg:npm/lodash@4.17.21"]}'
-```
-
-If `SOCKET_SECURITY_API_KEY` is not set, use the Socket MCP tools from `/socket-connect` (browser sign-in, no key) or the CLI fallback in Step 1b. Do not ask the user to paste a key into the chat.
+If `SOCKET_SECURITY_API_KEY` is not set, use the Socket MCP tools from `/socket-connect` (browser sign-in, no key) or the CLI fallback in Step 1b. Keep keys out of chat.
 
 Extract **all** returned data:
 
