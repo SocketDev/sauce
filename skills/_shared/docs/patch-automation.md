@@ -31,7 +31,7 @@ Use the appropriate command to run `socket-patch` based on the project's package
 | Standalone      | Use a trusted, checksum-verified release then `socket-patch scan && socket-patch apply`                                                                     |
 | GitHub Actions  | `SocketDev/action@v1` with `mode: patch` (preferred - handles scan+apply automatically)                                                                     |
 
-Use the runner that matches the detected package manager in the sections below: `npx` for npm and yarn, `pnpm dlx` for pnpm, `bunx` for bun.
+The runners in the table are for a one-off local run. For GitLab, Bitbucket, Docker and other CI, do not fetch the tool at run time: pin `@socketsecurity/socket-patch` in devDependencies, commit the lockfile, and run the locked `./node_modules/.bin/socket-patch` as the sections below show.
 
 # GitHub Actions (Preferred for GitHub repos)
 
@@ -73,7 +73,7 @@ script:
 
 Generic pattern for any CI system:
 
-1. Install `socket-patch` via curl, npm, or the appropriate package manager runner (see reference table above)
+1. Install `socket-patch` from a pinned devDependency with a committed lockfile, or from a trusted, checksum-verified release (not an unpinned runner or `curl | sh`)
 2. Run your normal dependency install step
 3. Run `socket-patch scan` to discover available patches
 4. Run `socket-patch apply` after scan, before build
@@ -119,7 +119,7 @@ build: install
 
 # Generic Fallback
 
-If the project uses an unusual build system, use the appropriate package manager runner (see reference table above):
+If the project uses an unusual build system, use the locked `socket-patch` binary where the build supports it, otherwise a trusted, checksum-verified release:
 
 - **Interpreted projects** (Python, Ruby): add `socket-patch scan && socket-patch apply` after `pip install` / `bundle install`
 - **Compiled projects** (Rust, Go, Java): add `socket-patch scan && socket-patch apply` after dependency fetch, before compile

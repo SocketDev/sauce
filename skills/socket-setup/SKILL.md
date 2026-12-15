@@ -223,20 +223,20 @@ Present findings to the user before making changes.
 
 ### Package Manager Reference
 
-For npm and Yarn, install the locked `@socketsecurity/socket-patch` dependency first. Run the local binary from the project root.
+Use the appropriate command to run `socket-patch` based on the project's package manager:
 
 | Package Manager | Run socket-patch                                                                                                                                            |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| npm             | `./node_modules/.bin/socket-patch scan` then `./node_modules/.bin/socket-patch apply`                                                                       |
+| npm             | `npx @socketsecurity/socket-patch scan` then `npx @socketsecurity/socket-patch apply`                                                                       |
 | pnpm            | `pnpm dlx @socketsecurity/socket-patch scan` then `pnpm dlx @socketsecurity/socket-patch apply`                                                             |
-| yarn            | `yarn run socket-patch scan` then `yarn run socket-patch apply`                                                                                             |
+| yarn            | `npx @socketsecurity/socket-patch scan` then `npx @socketsecurity/socket-patch apply`                                                                       |
 | bun             | `bunx @socketsecurity/socket-patch scan` then `bunx @socketsecurity/socket-patch apply`                                                                     |
 | deno            | `deno run npm:@socketsecurity/socket-patch scan` then `deno run npm:@socketsecurity/socket-patch apply`                                                     |
 | Python          | `pipx run socket-patch scan && pipx run socket-patch apply` (if pipx available), else `pip install socket-patch && socket-patch scan && socket-patch apply` |
 | Standalone      | Use a trusted, checksum-verified release then `socket-patch scan && socket-patch apply`                                                                     |
 | GitHub Actions  | `SocketDev/action@v1` with `mode: patch` (preferred - handles scan+apply automatically)                                                                     |
 
-Use the runner that matches the detected package manager in the sections below: the local binary for npm and Yarn, `pnpm dlx` for pnpm, `bunx` for bun.
+The runners in the table are for a one-off local run. For GitLab, Bitbucket, Docker and other CI, do not fetch the tool at run time: pin `@socketsecurity/socket-patch` in devDependencies, commit the lockfile, and run the locked `./node_modules/.bin/socket-patch` as the sections below show.
 
 ### GitHub Actions (Preferred for GitHub repos)
 
@@ -276,15 +276,12 @@ script:
 
 ### Other CI/CD Systems (Jenkins, CircleCI, Travis, Azure, etc.)
 
-For npm and Yarn, pin `@socketsecurity/socket-patch` in the build workspace’s devDependencies and commit the lockfile. Use one install that includes dev tools.
+Generic pattern for any CI system:
 
-- **npm**: Run `npm ci --include=dev`, then `./node_modules/.bin/socket-patch scan` and `./node_modules/.bin/socket-patch apply` from the project root.
-- **Yarn Classic**: Run `yarn install --frozen-lockfile --production=false`.
-- **Yarn 2+**: Run `yarn install --immutable` without a production-only focus.
-
-For either Yarn version, run `yarn run socket-patch scan` and `yarn run socket-patch apply` in the build workspace. For other ecosystems, install dependencies and use the matching commands in the Package Manager Reference.
-
-Apply patches before building. A fresh install can replace patched files. If a job must omit dev tools, put a verified standalone release on `PATH` and run `socket-patch scan` and `socket-patch apply` after the final install.
+1. Install `socket-patch` from a pinned devDependency with a committed lockfile, or from a trusted, checksum-verified release (not an unpinned runner or `curl | sh`)
+2. Run your normal dependency install step
+3. Run `socket-patch scan` to discover available patches
+4. Run `socket-patch apply` after scan, before build
 
 ### Local Development (npm Projects)
 
@@ -327,7 +324,7 @@ build: install
 
 ### Generic Fallback
 
-If the project uses an unusual build system, use the appropriate package manager runner (see reference table above):
+If the project uses an unusual build system, use the locked `socket-patch` binary where the build supports it, otherwise a trusted, checksum-verified release:
 
 - **Interpreted projects** (Python, Ruby): add `socket-patch scan && socket-patch apply` after `pip install` / `bundle install`
 - **Compiled projects** (Rust, Go, Java): add `socket-patch scan && socket-patch apply` after dependency fetch, before compile
