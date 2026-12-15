@@ -73,10 +73,10 @@ script:
 
 Generic pattern for any CI system:
 
-1. Install `socket-patch` from a pinned devDependency with a committed lockfile, or from a trusted, checksum-verified release (not an unpinned runner or `curl | sh`)
-2. Run your normal dependency install step
-3. Run `socket-patch scan` to discover available patches
-4. Run `socket-patch apply` after scan, before build
+1. Pin `@socketsecurity/socket-patch` in devDependencies and commit the lockfile, so the install below provides it (or use a trusted, checksum-verified release; never an unpinned runner or `curl | sh`)
+2. Run your normal dependency install step with devDependencies included (for npm, `npm ci --include=dev`)
+3. Run `./node_modules/.bin/socket-patch scan` to discover available patches (`node_modules/.bin` is not on `PATH` in CI shells, so call it by path; a verified release is called by its own path)
+4. Run `./node_modules/.bin/socket-patch apply` after scan, before build
 
 # Local Development (npm Projects)
 
