@@ -223,7 +223,7 @@ Present findings to the user before making changes.
 
 ### Package Manager Reference
 
-Use the appropriate command to run `socket-patch` based on the project's package manager:
+For npm and Yarn, install the locked `@socketsecurity/socket-patch` dependency first. Run the local binary from the project root.
 
 | Package Manager | Run socket-patch                                                                                                                                            |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -236,7 +236,7 @@ Use the appropriate command to run `socket-patch` based on the project's package
 | Standalone      | Use a trusted, checksum-verified release then `socket-patch scan && socket-patch apply`                                                                     |
 | GitHub Actions  | `SocketDev/action@v1` with `mode: patch` (preferred - handles scan+apply automatically)                                                                     |
 
-The npm and yarn rows run the locked tool, so the project needs `@socketsecurity/socket-patch` pinned in devDependencies (with the lockfile committed) and installed first: `npm ci --include=dev` for npm, `yarn install` for yarn. The other runners in the table are for a one-off local run. For GitLab, Bitbucket, Docker and other CI, do not fetch the tool at run time: pin it, commit the lockfile, and run the locked `./node_modules/.bin/socket-patch` as the sections below show.
+The npm and yarn rows run the locked tool, so the project needs `@socketsecurity/socket-patch` pinned in devDependencies (with the lockfile committed) and installed first: `npm ci --include=dev` for npm, and for Yarn the install in Other CI/CD Systems below. The other runners in the table are for a one-off local run. For GitLab, Bitbucket, Docker and other CI, do not fetch the tool at run time: pin it, commit the lockfile, and run the locked `./node_modules/.bin/socket-patch` as the sections below show.
 
 ### GitHub Actions (Preferred for GitHub repos)
 
@@ -276,12 +276,15 @@ script:
 
 ### Other CI/CD Systems (Jenkins, CircleCI, Travis, Azure, etc.)
 
-Generic pattern for any CI system:
+For npm and Yarn, pin `@socketsecurity/socket-patch` in the build workspace’s devDependencies and commit the lockfile. Use one install that includes dev tools. Never fetch the tool at run time with an unpinned runner or `curl | sh`.
 
-1. Pin `@socketsecurity/socket-patch` in devDependencies and commit the lockfile, so the install below provides it (or use a trusted, checksum-verified release; never an unpinned runner or `curl | sh`)
-2. Run your normal dependency install step with devDependencies included (for npm, `npm ci --include=dev`)
-3. Run `./node_modules/.bin/socket-patch scan` to discover available patches (`node_modules/.bin` is not on `PATH` in CI shells, so call it by path; a verified release is called by its own path)
-4. Run `./node_modules/.bin/socket-patch apply` after scan, before build
+- **npm**: Run `npm ci --include=dev`, then `./node_modules/.bin/socket-patch scan` and `./node_modules/.bin/socket-patch apply` from the project root. `node_modules/.bin` is not on `PATH` in CI shells, so call the binary by path.
+- **Yarn Classic**: Run `yarn install --frozen-lockfile --production=false`.
+- **Yarn 2+**: Run `yarn install --immutable` without a production-only focus.
+
+For either Yarn version, run `yarn run socket-patch scan` and `yarn run socket-patch apply` in the build workspace. For other ecosystems, install dependencies and use the matching commands in the Package Manager Reference.
+
+Apply patches before building. A fresh install can replace patched files. If a job must omit dev tools, put a verified standalone release on `PATH` and run `socket-patch scan` and `socket-patch apply` after the final install.
 
 ### Local Development (npm Projects)
 
