@@ -132,7 +132,7 @@ On success the CLI logs `socket-cdx.json created!` (or your output name). The ex
 
 Read the result. It is a CycloneDX JSON document:
 
-- `components[]`: each has `name`, `version`, `purl`, `scope`, `hashes`, `bom-ref`, and `licenses[]`. A license entry is `{"license": {"id"|"name"|"url"}}` or `{"expression": "..."}`.
+- `components[]`: each has `name`, `version`, `purl`, `scope`, `hashes`, `bom-ref`, and `licenses[]`. Each license entry holds either a `license` object with an `id`, `name`, or `url`, or an `expression` string.
 - `dependencies[]`: each has `ref` and `dependsOn`.
 
 Tell the user that a local SBOM is an inventory only. It has no Socket alerts, malware checks, or scores. Use `/socket-scan` for that.

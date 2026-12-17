@@ -141,7 +141,7 @@ const f = require(require("path").resolve(process.argv[1]));
 for (const c of f.components ?? []) {
   for (const r of c.reachability ?? []) {
     for (const e of r.reachability ?? []) {
-      console.log([e.type, r.ghsa_id, `${c.name}@${c.version}`, e.subprojectPath, e.workspacePath].join("\t"));
+      console.log([e.type, r.ghsa_id, c.name + "@" + c.version, e.subprojectPath, e.workspacePath].join("\t"));
     }
   }
 }' .socket.facts.json | sort
