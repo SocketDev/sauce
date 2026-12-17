@@ -90,7 +90,7 @@ The only documented flag is `sfw --help`. Do not rely on other flags such as `--
 
 `sfw` only sees network requests. A package already in the local cache installs without a check. Before the first protected install on a machine, or after a scare, check whether the package in question is cached, then clear the cache for the package manager in use.
 
-Do not clear a cache without asking. Tell the user what you found and that clearing a shared cache forces every project on the machine to download its packages again, which is slow offline and can pull newer versions where a lockfile does not pin them. Run a command below only after the user agrees:
+Ask the user before you clear a cache. Tell the user what you found and that clearing a shared cache forces every project on the machine to download its packages again, which is slow offline and can pull newer versions where a lockfile does not pin them. Run a command below only after the user agrees:
 
 | Package manager | Clear the cache                                            |
 | --------------- | ---------------------------------------------------------- |
@@ -224,7 +224,7 @@ Enterprise wrapper mode applies your organization's policy to local installs. It
 
 ### 7a. Token
 
-The token needs the `packages` and `entitlements:list` scopes. The user creates it in the Socket dashboard (see `/socket-setup`, "Creating Tokens") and writes it into the config file themselves. Never ask the user to paste a token into chat, and never print one.
+The token needs the `packages` and `entitlements:list` scopes. The user creates it in the Socket dashboard (see `/socket-setup`, "Creating Tokens") and writes it into the config file themselves. Never have the user paste a token into chat, and never print one.
 
 `sfw` reads the token from the environment or a dotenv-format `.sfw.config` file. The docs use `SOCKET_API_KEY`. `SOCKET_API_TOKEN` and `SOCKET_CLI_API_TOKEN` are also accepted.
 

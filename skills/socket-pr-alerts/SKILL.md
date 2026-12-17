@@ -22,7 +22,7 @@ Socket for GitHub (the GitHub App) scans a pull request when it is opened or reo
 
 - The GitHub CLI (`gh`), signed in to an account that can read the repository.
 - Socket for GitHub installed on the repository. If it is not, use `/socket-setup`.
-- Optional: the hosted Socket MCP server for package lookups. If its tools are missing or return an authentication error, use `/socket-connect` to sign in through the browser. Never ask the user to paste a token into the chat.
+- Optional: the hosted Socket MCP server for package lookups. If its tools are missing or return an authentication error, use `/socket-connect` to sign in through the browser. Never have the user paste a token into the chat.
 
 This skill does not need the Socket CLI. To scan locally as well, set up the CLI with `/socket-setup`.
 

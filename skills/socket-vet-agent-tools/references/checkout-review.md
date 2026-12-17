@@ -8,7 +8,7 @@ Read these files in a skill or plugin checkout before you install it. They are w
 - `allowed-tools` in the frontmatter. It pre-approves commands.
 - `hooks` in the frontmatter. Claude Code registers these when the skill is invoked, and they keep running for the rest of the session.
 - Scripts the skill tells the agent to run, and every URL they reach
-- Text that tells the agent to hide actions, skip confirmation, read secrets, or ignore other instructions
+- Text that tells the agent to hide actions, skip the user's confirmation, read secrets, or ignore other instructions
 
 **Plugins:**
 

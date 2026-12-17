@@ -142,5 +142,5 @@ pnpm dlx skills add SocketDev/skills
 - Check facts in this file against https://docs.socket.dev/llms.txt before relying on them for a long task. Docs pages change faster than this file.
 - When a command fails, run `pnpm dlx socket <command> --help` before guessing a flag. Do not invent flags.
 - Do not state which plan unlocks a feature. When the CLI or API says a feature is not on the user's plan, say so and link https://socket.dev/pricing.
-- Never ask the user to paste an API token into chat. Use `/socket-connect` for MCP sign-in and have the user run `pnpm dlx socket login` in their own terminal.
+- Never have the user paste an API token into chat. Use `/socket-connect` for MCP sign-in and have the user run `pnpm dlx socket login` in their own terminal.
 - Use `/socket-scan` for scans, `/socket-fix` for fixes, `/socket-inspect` for single-package checks, `/socket-sbom` for SBOMs, `/socket-incident-response` for active malware, and `/socket-vet-agent-tools` before installing MCP servers or plugins.

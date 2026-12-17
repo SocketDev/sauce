@@ -25,7 +25,7 @@ All commands in this skill use the `pnpm dlx socket` prefix. Do not install the 
 
 ## Prerequisites
 
-- **Sign-in.** The CLI must be signed in to an organization. Use `/socket-connect` to sign in. For the CLI, the user runs `pnpm dlx socket login` in their own terminal; the agent cannot run it. Never ask the user to paste a token into chat, and never print one. Use `SOCKET_CLI_API_TOKEN` only in CI.
+- **Sign-in.** The CLI must be signed in to an organization. Use `/socket-connect` to sign in. For the CLI, the user runs `pnpm dlx socket login` in their own terminal; the agent cannot run it. Never have the user paste a token into chat, and never print one. Use `SOCKET_CLI_API_TOKEN` only in CI.
 - **Plan.** The CLI checks the organization's plan before it runs the analysis. If it fails with "Full application reachability analysis requires an enterprise plan", tell the user plainly that this feature is not available on their current plan, and point them to <https://socket.dev/pricing>. Do not guess which plan they need.
 - **Toolchains.** The analysis engine needs Node.js 22 or later, plus the toolchain for each language it analyzes. The docs list Java 8 to 27 for JVM projects, Python 3.11 or later with uv 0.6.8 or later, .NET 6 or later, the project's own Go toolchain, and Rust 1.74 or later with `rust-src`. See <https://docs.socket.dev/docs/full-application-reachability>.
 - **Lock files.** The analysis reads the project's manifests and lock files. Install dependencies first if the lock files are missing. sbt projects, and Gradle projects without `gradle.lockfile` or `libs.versions.toml`, need `--dynamic-sbom-inference`, or run `pnpm dlx socket manifest dynamic-sbom-inference` first. Otherwise the analysis stops.

@@ -61,7 +61,7 @@ If authentication fails or the CLI is not installed, use the `/socket-setup` ski
 
 <!-- END_SECTION:cli-setup.md -->
 
-Editing `socket.yml` needs no account. Reading or changing the organization policy does. Never ask the user to paste a token into the chat, and never print one.
+Editing `socket.yml` needs no account. Reading or changing the organization policy does. Never have the user paste a token into the chat, and never print one.
 
 ## Step 1: Decide Where the Change Belongs
 

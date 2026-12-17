@@ -66,7 +66,7 @@ If authentication fails or the CLI is not installed, use the `/socket-setup` ski
 
 Local generation with `pnpm dlx socket cdxgen` needs no account. Scan reports and the license policy need a signed-in CLI or an API token. Use `/socket-connect` to sign in: the user runs `pnpm dlx socket login` in their own terminal.
 
-The API export in Step 3 is different. `pnpm dlx socket login` alone is not enough for it, because the CLI keeps its token in its own config and no CLI command calls the export endpoints. The user needs an organization API token with the `report:read` scope, set as `SOCKET_CLI_API_TOKEN` in their own shell. Never ask the user to paste a token into the chat, and never print one.
+The API export in Step 3 is different. `pnpm dlx socket login` alone is not enough for it, because the CLI keeps its token in its own config and no CLI command calls the export endpoints. The user needs an organization API token with the `report:read` scope, set as `SOCKET_CLI_API_TOKEN` in their own shell. Never have the user paste a token into the chat, and never print one.
 
 The hosted Socket MCP server has no SBOM or license-report tool. For license alerts on a few specific packages, use the MCP tool whose name ends in `alerts` with category `license` (match tools by suffix, see `/socket-connect` Step 1), or use `/socket-inspect`. Use the CLI and the REST API for whole-project SBOMs and policy reports.
 

@@ -74,7 +74,7 @@ If authentication fails or the CLI is not installed, use the `/socket-setup` ski
 
 `package_files` needs Socket access. `package_file_contents` and `package_file_grep` take a file hash from `package_files` instead of calling the Socket API, but the hosted server still needs sign-in for every call. Not every Socket MCP server may expose the file tools. If they are missing, skip Step 4 and say so in the report.
 
-Never ask the user to paste a token into the chat, and never print one.
+Never have the user paste a token into the chat, and never print one.
 
 ## Step 1: Identify What Is Being Installed
 
