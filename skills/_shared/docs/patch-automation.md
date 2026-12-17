@@ -71,7 +71,7 @@ script:
 
 # Other CI/CD Systems (Jenkins, CircleCI, Travis, Azure, etc.)
 
-For npm and Yarn, pin `@socketsecurity/socket-patch` in the build workspace’s devDependencies and commit the lockfile. Use one install that includes dev tools. Never fetch the tool at run time with an unpinned runner or `curl | sh`.
+For npm and Yarn, pin `@socketsecurity/socket-patch` in the build workspace’s devDependencies and commit the lockfile. Use one install that includes dev tools. Never fetch the tool at run time with an unpinned runner or an install script piped into a shell.
 
 - **npm**: Run `npm ci --include=dev`, then `./node_modules/.bin/socket-patch scan` and `./node_modules/.bin/socket-patch apply` from the project root. `node_modules/.bin` is not on `PATH` in CI shells, so call the binary by path.
 - **Yarn Classic**: Run `yarn install --frozen-lockfile --production=false`.

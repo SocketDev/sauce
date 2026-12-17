@@ -123,7 +123,7 @@ pnpm dlx socket cdxgen --help
 - `-p` / `--print` prints the SBOM as a table with a tree. It does not write the SBOM to stdout.
 - `--spec-version` takes 1.4, 1.5, 1.6, or 1.7. The default is 1.6.
 - `--profile` takes values such as `generic` (the default), `license-compliance`, `appsec`, `research`, `operational`, `threat-modeling`, and `ml`.
-- Other forwarded flags: `--exclude-type`, `-r` / `--recurse` (on by default; `--no-recurse` turns it off), `--deep`, `--required-only`, `--fail-on-error`, `--no-babel`, `--install-deps`, `--validate` / `--no-validate`, `--evidence`, `--filter`, `--only`, `--author`, `--include-formulation`, `--include-crypto`, `--standard`, `--min-confidence`, `--technique`, `--auto-compositions`, `--generate-key-and-sign`, `--export-proto`, `--proto-bin-file`, and the server flags `--server`, `--server-host`, `--server-port`.
+- Other forwarded flags: `--exclude-type`, `-r` / `--recurse` (on by default; `--no-recurse` turns it off), `--deep`, `--required-only`, `--fail-on-error`, `--no-babel`, `--install-deps`, `--validate` (and its `--no-` form), `--evidence`, `--filter`, `--only`, `--author`, `--include-formulation`, `--include-crypto`, `--standard`, `--min-confidence`, `--technique`, `--auto-compositions`, `--generate-key-and-sign`, `--export-proto`, `--proto-bin-file`, and the server flags `--server`, `--server-host`, `--server-port`.
 - Dependency-Track upload flags: `--server-url`, `--api-key`, `--project-group`, `--project-name`, `--project-version`, `--project-id`, `--parent-project-id`, `--skip-dt-tls-check`. Do not put a Dependency-Track key on the command line in chat. Ask the user to run that upload themselves.
 
 </details>
@@ -161,13 +161,13 @@ Set `ORG` to the slug and `SCAN_ID` to the scan ID in the shell. Then call the e
 ```shell
 # CycloneDX
 curl -sS --fail-with-body --variable %SOCKET_CLI_API_TOKEN --expand-user '{{SOCKET_CLI_API_TOKEN}}:' \
-  "https://api.socket.dev/v0/orgs/$ORG/export/cdx/$SCAN_ID" -o socket-sbom.cdx.json \
-  || { cat socket-sbom.cdx.json; rm -f socket-sbom.cdx.json; }
+  "https://api.socket.dev:443/v0/orgs/$ORG/export/cdx/$SCAN_ID" -o socket-sbom.cdx.json \
+  || { cat socket-sbom.cdx.json; rm socket-sbom.cdx.json; }
 
 # SPDX, with vulnerability data
 curl -sS --fail-with-body --variable %SOCKET_CLI_API_TOKEN --expand-user '{{SOCKET_CLI_API_TOKEN}}:' \
-  "https://api.socket.dev/v0/orgs/$ORG/export/spdx/$SCAN_ID?include_vulnerabilities=true" -o socket-sbom.spdx.json \
-  || { cat socket-sbom.spdx.json; rm -f socket-sbom.spdx.json; }
+  "https://api.socket.dev:443/v0/orgs/$ORG/export/spdx/$SCAN_ID?include_vulnerabilities=true" -o socket-sbom.spdx.json \
+  || { cat socket-sbom.spdx.json; rm socket-sbom.spdx.json; }
 ```
 
 Before you treat the file as an SBOM, check its contents. A CycloneDX export has `bomFormat` and `components`. An SPDX export has `spdxVersion`. If those are missing, the file holds an error, not an SBOM.

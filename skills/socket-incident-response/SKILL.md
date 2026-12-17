@@ -239,7 +239,7 @@ Socket does not publish one general rotation guide. The advice below is standard
 
 If Step 5 found that the bad version was installed with scripts enabled:
 
-1. List every secret the affected machine or CI job could read: environment variables, `.npmrc` and other registry tokens, Git and GitHub tokens, cloud credentials, SSH keys, and CI secrets.
+1. List every secret the affected machine or CI job could read: environment variables, npm and other registry tokens, Git and GitHub tokens, cloud credentials, SSH keys, and CI secrets.
 2. Show the user the list and a rotation plan (which to revoke, in what order, and what depends on each), and get their approval before revoking or reissuing anything. Then revoke each one and issue a new one, from a clean machine.
 3. Check the logs of each service for use of the old credentials during the exposure window.
 4. If a registry publish token was exposed, check the account's recent releases for versions nobody published on purpose. Consider moving to trusted publishing, which removes long-lived publish tokens.

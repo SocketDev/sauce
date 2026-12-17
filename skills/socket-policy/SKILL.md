@@ -196,7 +196,7 @@ Check the migration status before you change anything (needs the `alert-policy:l
 
 ```shell
 curl --variable %SOCKET_CLI_API_TOKEN --expand-user '{{SOCKET_CLI_API_TOKEN}}:' \
-  https://api.socket.dev/v0/orgs/<org-slug>/alert-policies/migration/status
+  https://api.socket.dev:443/v0/orgs/<org-slug>/alert-policies/migration/status
 ```
 
 The `state` field is one of:
@@ -226,16 +226,15 @@ List alert policies (the default policy comes first):
 
 ```shell
 curl --variable %SOCKET_CLI_API_TOKEN --expand-user '{{SOCKET_CLI_API_TOKEN}}:' \
-  https://api.socket.dev/v0/orgs/<org-slug>/alert-policies
+  https://api.socket.dev:443/v0/orgs/<org-slug>/alert-policies
 ```
 
 Add a rule to a policy as a dry run:
 
 ```shell
 curl --variable %SOCKET_CLI_API_TOKEN --expand-user '{{SOCKET_CLI_API_TOKEN}}:' -X POST \
-  "https://api.socket.dev/v0/orgs/<org-slug>/alert-policies/<policy-id>/rules?dry_run=true" \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Block critical CVEs","action":"error","vigil_selector":{"finding.alertType":"criticalCVE"}}'
+  "https://api.socket.dev:443/v0/orgs/<org-slug>/alert-policies/<policy-id>/rules?dry_run=true" \
+  --json '{"name":"Block critical CVEs","action":"error","vigil_selector":{"finding.alertType":"criticalCVE"}}'
 ```
 
 Show the user the dry-run response. Ask before you send the real write without `dry_run`, because it changes the policy for every repo in that policy.

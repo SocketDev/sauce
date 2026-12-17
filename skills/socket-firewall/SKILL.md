@@ -127,7 +127,7 @@ When this skill is active and the agent runs an install for the user, prefix it 
 ### Which commands need sfw
 
 - **npm, pnpm, yarn, pip, uv:** commands that install, update, remove or run packages from the registry. That includes `npm ci`, `npm exec`, `npm create`, `pnpm dlx`, `yarn dlx`, bare `yarn` (it installs), `pip download`, `uv sync`, `uv run`, `uv pip install` and `uv tool run`, and the same commands run through a workspace wrapper (`pnpm -r install`, `yarn workspaces foreach add`).
-- **npx, uvx and cargo:** every command, because nearly all of them can download packages. That includes `cargo build`, `cargo test` and `cargo check`.
+- **npx, cargo and uvx:** every command, because nearly all of them can download packages. That includes `cargo build`, `cargo test` and `cargo check`.
 - **Not needed:** commands that download nothing, such as `npm test`, `npm run build`, `pnpm dev`, `yarn build`, `pip list` or `npm view`. `sfw` is harmless on a command that turns out to download nothing, so when unsure, use it.
 
 In a chained command, prefix each call that downloads: `sfw npm ci && npm test`. If `sfw` is not installed, stop and ask the user to install it (Step 1). Do not run the install without it.
