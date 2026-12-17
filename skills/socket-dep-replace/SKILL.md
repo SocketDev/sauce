@@ -38,7 +38,7 @@ If the user isn't sure which package to replace, help them pick one:
 
 ## Step 2: Detect the Ecosystem
 
-<!-- BEGIN_SECTION:ecosystem-detection.md -->
+<!-- BEGIN_SECTION:manifest-detection.md -->
 
 List the manifest and lock files in the project root. The command prints only the files that exist:
 
@@ -63,7 +63,7 @@ Match the results against this table:
 
 For npm, pnpm, yarn, and bun, the lock file tells them apart. If `package.json` has no lock file, ask the user which package manager the project uses. If several ecosystems are present, handle each one separately. In a monorepo, also check the workspace folders, because manifests can sit below the root.
 
-<!-- END_SECTION:ecosystem-detection.md -->
+<!-- END_SECTION:manifest-detection.md -->
 
 ## Step 3: Search for All Usages
 
