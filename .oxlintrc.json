@@ -129,7 +129,6 @@
     "release-kit/payload/**",
     "**/*.generated.mjs",
     "**/*.generated.mts",
-    "**/*.generated.cjs",
-    "**/plugin-patches/**"
+    "**/*.generated.cjs"
   ]
 }

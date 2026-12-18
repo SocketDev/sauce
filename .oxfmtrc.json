@@ -46,7 +46,6 @@
     "**/test/fixtures/**",
     "**/test/packages/**",
     "**/wasm_exec.js",
-    "**/patches/**",
-    "**/plugin-patches/**"
+    "**/patches/**"
   ]
 }
