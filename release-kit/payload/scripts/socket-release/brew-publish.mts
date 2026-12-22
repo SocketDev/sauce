@@ -300,6 +300,19 @@ export async function runBrewPublish(
   return { action: bump.action, checks, exitCode: 0 }
 }
 
+/**
+ * Remove the tap credential before git or gh can inherit it.
+ */
+export function takeTapToken(
+  env: NodeJS.ProcessEnv,
+  apply: boolean,
+): string | undefined {
+  const key = 'SOCKET_BREW_TAP_TOKEN'
+  const token = env[key]
+  delete env[key]
+  return apply ? token : undefined
+}
+
 async function main(): Promise<void> {
   let values: {
     apply?: boolean | undefined
@@ -358,6 +371,7 @@ async function main(): Promise<void> {
     process.exitCode = 2
     return
   }
+  const tapToken = takeTapToken(process.env, values.apply === true)
   let slug = values.repo
   if (!slug) {
     const origin = await runCapture(
@@ -380,7 +394,7 @@ async function main(): Promise<void> {
     formula: values.formula,
     json: values.json === true,
     repoRoot: REPO_ROOT,
-    seams: resolveBrewSeams(REPO_ROOT),
+    seams: resolveBrewSeams(REPO_ROOT, tapToken),
     slug,
     tag: values.tag,
     tap: values.tap,

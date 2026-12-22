@@ -82,16 +82,19 @@ export async function commitFormula(
 }
 
 /**
- * The real dependencies: `gh api` for reads (ambient gh auth), the
- * GitHub-signed API commit for the write (GH_TOKEN in CI — minted by the
- * co-located socket-release-app-token composite — or ambient `gh auth token`
- * locally).
+ * Use the workflow token for the source release and the App token for the tap.
  */
-export function resolveBrewSeams(cwd: string): BrewSeams {
+export function resolveBrewSeams(cwd: string, tapToken?: string): BrewSeams {
   async function ghJson(
     apiPath: string,
+    token?: string,
   ): Promise<{ body: unknown; code: number }> {
-    const { code, stdout } = await runCapture('gh', ['api', apiPath], cwd)
+    const { code, stdout } = await runCapture(
+      'gh',
+      ['api', apiPath],
+      cwd,
+      token ? { GH_TOKEN: token } : undefined,
+    )
     let body: unknown
     try {
       body = JSON.parse(stdout)
@@ -101,7 +104,7 @@ export function resolveBrewSeams(cwd: string): BrewSeams {
     return { body, code }
   }
   async function token(): Promise<string> {
-    const envToken = getGhToken() || getGithubToken()
+    const envToken = tapToken || getGhToken() || getGithubToken()
     if (envToken) {
       return envToken
     }
@@ -116,32 +119,29 @@ export function resolveBrewSeams(cwd: string): BrewSeams {
   return {
     commitFile: async cfg => {
       const ghToken = await token()
-      const { 0: repoRead, 1: refRead } = await Promise.all([
-        ghJson(`repos/${cfg.repo}`),
-        ghJson(`repos/${cfg.repo}/git/ref/heads/main`).then(async r =>
-          r.code === 0
-            ? r
-            : await ghJson(`repos/${cfg.repo}/git/ref/heads/master`),
-        ),
-      ])
-      const defaultBranch =
-        (repoRead.body as { default_branch?: string | undefined } | undefined)
-          ?.default_branch ?? 'main'
-      const ref =
-        refRead.code === 0
-          ? refRead
-          : await ghJson(`repos/${cfg.repo}/git/ref/heads/${defaultBranch}`)
+      const repoRead = await ghJson(`repos/${cfg.repo}`, ghToken)
+      const defaultBranch = (
+        repoRead.body as { default_branch?: string | undefined } | undefined
+      )?.default_branch
+      if (repoRead.code !== 0 || !defaultBranch) {
+        throw new Error(`could not resolve ${cfg.repo}'s default branch.`)
+      }
+      const ref = await ghJson(
+        `repos/${cfg.repo}/git/ref/heads/${defaultBranch}`,
+        ghToken,
+      )
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- validated boundary
       const parentSha = (
         ref.body as
           | { object?: { sha?: string | undefined } | undefined }
           | undefined
       )?.object?.sha
-      if (!parentSha) {
+      if (ref.code !== 0 || !parentSha) {
         throw new Error(`could not resolve ${cfg.repo}'s default branch head.`)
       }
       const commitRead = await ghJson(
         `repos/${cfg.repo}/git/commits/${parentSha}`,
+        ghToken,
       )
       // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- validated boundary
       const baseTreeSha = (
@@ -149,7 +149,7 @@ export function resolveBrewSeams(cwd: string): BrewSeams {
           | { tree?: { sha?: string | undefined } | undefined }
           | undefined
       )?.tree?.sha
-      if (!baseTreeSha) {
+      if (commitRead.code !== 0 || !baseTreeSha) {
         throw new Error(`could not resolve ${cfg.repo}'s HEAD tree.`)
       }
       await commitViaGithubApi({
@@ -208,15 +208,18 @@ export function resolveBrewSeams(cwd: string): BrewSeams {
       }
     },
     readTapFile: async (repo, filePath) => {
-      const { body, code } = await ghJson(`repos/${repo}/contents/${filePath}`)
-      if (code !== 0) {
+      const { body, code } = await ghJson(
+        `repos/${repo}/contents/${filePath}`,
+        tapToken,
+      )
+      const doc = body as
+        | { content?: string; sha?: string; status?: string | number }
+        | undefined
+      if (code !== 0 && String(doc?.status) === '404') {
         return undefined
       }
-      const doc = body as
-        | { content?: string | undefined; sha?: string | undefined }
-        | undefined
-      if (!doc?.content) {
-        return undefined
+      if (code !== 0 || typeof doc?.content !== 'string') {
+        throw new Error(`Could not read ${repo}/${filePath}. Check tap access.`)
       }
       return {
         __proto__: null,

@@ -148,7 +148,7 @@
     {
       "channels": ["brew"],
       "path": "brew-publish.mts",
-      "sha256": "19a585c453be40d2d480f141dab1f1c9b45a4274103ccea022bb3f712332f9a7"
+      "sha256": "746669edf9b2506040597ab31105dec82952300013e54c2fd3fedd0e47f1f1e2"
     },
     {
       "channels": ["crates"],
@@ -233,7 +233,7 @@
     {
       "channels": ["brew"],
       "path": "publish-infra/brew/tap.mts",
-      "sha256": "ea9f8df58324a1ca3c9d73a00957d527750d19dc83725335b70177213eaefced"
+      "sha256": "b73e674b443cbc5f2bd7b3d7ac77661aa5f0704effc0dafe4e415fa914366237"
     },
     {
       "channels": ["crates"],
@@ -458,7 +458,7 @@
     {
       "channels": ["common"],
       "path": "publish-infra/shared.mts",
-      "sha256": "037925a11cfaa92ea6dbcbcefaeece793cbbd499512ed693b608a75f1bc42c50"
+      "sha256": "2273cbc6023c76f9f9f001f15d5dd487d97e693afbbfda9c36078d110a36223a"
     },
     {
       "channels": ["npm"],
@@ -498,7 +498,7 @@
     {
       "channels": ["brew"],
       "path": "templates/workflows/brew-publish.yml",
-      "sha256": "4f672bac3d41e5f02c639be985a5e66a0d157091ec0db87ad27220120190c574"
+      "sha256": "562e342c88d6cffa0c2871a365bacb1b8146a47c243b9879611f1a139d92e4f9"
     },
     {
       "channels": ["crates"],

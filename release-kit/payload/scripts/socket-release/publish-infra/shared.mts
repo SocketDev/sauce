@@ -224,10 +224,12 @@ export function runCapture(
   cmd: string,
   args: string[],
   cwd: string,
+  env?: NodeJS.ProcessEnv | undefined,
 ): Promise<{ stdout: string; code: number }> {
   return new Promise(resolve => {
     const childPromise = spawn(cmd, args, {
       cwd,
+      ...(env ? { env: { ...process.env, ...env } } : {}),
       shell: WIN32,
       stdio: ['ignore', 'pipe', 'inherit'],
     })

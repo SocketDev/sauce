@@ -4,7 +4,8 @@
 # release's own checksums.txt (never re-hashed), and the tap commit is a
 # GitHub-signed API commit direct to the tap default branch — never a PR.
 # The write token is minted per-run by the co-located
-# socket-release-app-token composite from the org-wide App credentials.
+# socket-release-app-token composite from the org-wide App credentials,
+# scoped to the tap repo and minted only for a real bump.
 name: brew publish
 
 on:
@@ -48,20 +49,38 @@ jobs:
         run: |
           set -euo pipefail
           pnpm install --frozen-lockfile
+      - name: Resolve tap repo
+        id: tap
+        if: github.event_name == 'release' || inputs.publish == true
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import { appendFileSync, readFileSync } from 'node:fs'
+          import { normalizeTap } from './scripts/socket-release/publish-infra/brew/shared.mts'
+          const config = JSON.parse(readFileSync('.config/repo/socket-release.json', 'utf8'))
+          const [owner, repo] = normalizeTap(config.brew.tap).repo.split('/')
+          appendFileSync(process.env.GITHUB_OUTPUT, `owner=${owner}\nrepo=${repo}\n`)
+          NODE
       - name: Mint tap write token
         id: app-token
+        if: github.event_name == 'release' || inputs.publish == true
         uses: ./.github/actions/socket-release-app-token
         with:
           client-id: ${{ vars.SOCKET_RELEASE_CLIENT_ID }}
           private-key: ${{ secrets.SOCKET_RELEASE_APP_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
+          owner: ${{ steps.tap.outputs.owner }}
+          repositories: ${{ steps.tap.outputs.repo }}
       - name: Bump formula
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ github.token }}
+          SOCKET_BREW_TAP_TOKEN: ${{ steps.app-token.outputs.token }}
           PUBLISH: ${{ inputs.publish }}
           TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: |
           set -euo pipefail
           ARGS=(--tag "$TAG")
-          if [ "$PUBLISH" = "true" ] || [ "$GITHUB_EVENT_NAME" = "release" ]; then ARGS+=(--apply); fi
+          if [ "$PUBLISH" = "true" ] || [ "$GITHUB_EVENT_NAME" = "release" ]; then
+            : "${SOCKET_BREW_TAP_TOKEN:?Missing tap write token}"
+            ARGS+=(--apply)
+          fi
           node scripts/socket-release/brew-publish.mts "${ARGS[@]}"
