@@ -26,7 +26,7 @@ catalog:
   '@socketsecurity/lib-stable': 'npm:@socketsecurity/lib@7.1.0'
   '@socketsecurity/registry': 2.0.5
   '@socketsecurity/registry-stable': 'npm:@socketsecurity/registry@2.0.5'
-  '@socketsecurity/sdk': 4.2.0
+  '@socketsecurity/sdk': 4.6.2
   '@types/node': 26.6.4
   'compromise': 14.18.0
   # fast-check — property-based testing for the release-kit parsers.
