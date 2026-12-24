@@ -197,7 +197,7 @@ overrides:
   '@socketregistry/packageurl-js': 1.6.0
   '@socketsecurity/lib': 7.1.0
   '@socketsecurity/registry': 2.0.5
-  '@socketsecurity/sdk': 4.2.0
+  '@socketsecurity/sdk': 4.6.2
   '@swc/core': 1.16.1
   '@vitiate/core@0.3.1>@swc/core': 1.15.41
   brace-expansion@>=4: 5.0.12
@@ -271,8 +271,8 @@ importers:
         specifier: 'catalog:'
         version: '@socketsecurity/lib@7.1.0(typescript@7.1.0-dev.20261008.1)'
       '@socketsecurity/sdk':
-        specifier: 4.2.0
-        version: 4.2.0
+        specifier: 4.6.2
+        version: 4.6.2
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.4
@@ -720,9 +720,9 @@ packages:
       typescript:
         optional: true
 
-  '@socketsecurity/sdk@4.2.0':
-    resolution: {integrity: sha512-5EztLjiddkPwHORj6gpV33WKlN5wjGrNau1pnjdb2AY2SJtMnsKCiK7iOAq+dzKmklVvXwzDU0VsRN1MQbe7Lw==}
-    engines: {node: '>=24', npm: ^11.19.0 || >=12.0.2, pnpm: ^11.25.0 || >=12.3.4}
+  '@socketsecurity/sdk@4.6.2':
+    resolution: {integrity: sha512-u/2fxwQzW1OPvCBHX9cX4YSoyEBaRXHKPp5dHvK/VXMc/IH1VL3OXV2ExCikmwHxBgxHcds4tscD+TfWkgsXEw==}
+    engines: {node: '>=18.20.8', npm: '>=10.8.2', pnpm: '>=12.23.0'}
 
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
@@ -1350,7 +1350,7 @@ snapshots:
     optionalDependencies:
       typescript: 7.1.0-dev.20261008.1
 
-  '@socketsecurity/sdk@4.2.0': {}
+  '@socketsecurity/sdk@4.6.2': {}
 
   '@types/chai@5.2.3':
     dependencies:
