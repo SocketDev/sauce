@@ -188,12 +188,13 @@ and a README documenting `HOMEBREW_REQUIRE_TAP_TRUST=1` →
    plan (action, tap repo, path, version, four sha256s, the exact apply
    command).
 3. `node scripts/socket-release/brew-publish.mts --tag vX.Y.Z --apply` -
-   GitHub-signed API commit direct to the tap default branch (never a PR),
-   then a re-read that must parse back to the desired formula. In CI the
-   `brew-publish.yml` workflow runs the same command with a per-run App
-   token minted by `./.github/actions/socket-release-app-token` from the
-   org-wide App credentials (org secrets are enterprise-wide - never
-   per-repo setup, never a human task).
+   GitHub signs the commit and adds it to the tap’s default branch. The
+   script checks that the saved formula matches the one it sent.
+
+   `brew-publish.yml` reads the release with its own token. Dry runs need
+   a public tap. Only a real update gets an App token. It can write only
+   to the tap repo you chose.
+
 4. Manual audit on an operator Mac (deferral #7): `brew style` /
    `brew audit` against the tap.
 
